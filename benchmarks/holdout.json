@@ -1,0 +1,192 @@
+[
+  [
+    "7月福州线下门店退款额按品类排行",
+    null,
+    {
+      "month": 7,
+      "metric": "refund",
+      "city": "福州",
+      "channel": "线下门店",
+      "group": "category"
+    }
+  ],
+  [
+    "十月数码商品毛利前两名",
+    null,
+    {
+      "month": 10,
+      "metric": "profit",
+      "category": "数码",
+      "limit": 2
+    }
+  ],
+  [
+    "八月份各地区的净销售额",
+    null,
+    {
+      "month": 8,
+      "group": "city"
+    }
+  ],
+  [
+    "对比户外品类在各渠道的客单价",
+    null,
+    {
+      "category": "户外",
+      "group": "channel",
+      "metric": "aov"
+    }
+  ],
+  [
+    "六月保温杯在厦门卖了多少钱",
+    null,
+    {
+      "month": 6,
+      "city": "厦门",
+      "product": "保温杯"
+    }
+  ],
+  [
+    "9月订单量增长最多的三个城市",
+    null,
+    {
+      "month": 9,
+      "metric": "orders",
+      "group": "city",
+      "sort": "rise",
+      "limit": 3
+    }
+  ],
+  [
+    "请按商品列出电商平台的退款金额",
+    null,
+    {
+      "metric": "refund",
+      "channel": "电商平台"
+    }
+  ],
+  [
+    "11月哪个城市下单笔数最多",
+    null,
+    {
+      "metric": "orders",
+      "group": "city",
+      "limit": 1
+    }
+  ],
+  [
+    "去掉渠道限制",
+    {
+      "month": 8,
+      "city": "厦门",
+      "channel": "自营商城",
+      "metric": "profit"
+    },
+    {
+      "month": 8,
+      "city": "厦门",
+      "metric": "profit"
+    }
+  ],
+  [
+    "换成泉州",
+    {
+      "month": 7,
+      "group": "category",
+      "city": "福州",
+      "metric": "refund"
+    },
+    {
+      "month": 7,
+      "group": "category",
+      "city": "泉州",
+      "metric": "refund"
+    }
+  ],
+  [
+    "按商品拆分",
+    {
+      "month": 6,
+      "channel": "线下门店",
+      "product": "收纳箱",
+      "group": "city"
+    },
+    {
+      "month": 6,
+      "channel": "线下门店"
+    }
+  ],
+  [
+    "那十月呢",
+    {
+      "month": 11,
+      "metric": "profit",
+      "group": "channel",
+      "city": "厦门"
+    },
+    {
+      "month": 10,
+      "metric": "profit",
+      "group": "channel",
+      "city": "厦门"
+    }
+  ],
+  [
+    "取消数码筛选，只看福州",
+    {
+      "month": 10,
+      "category": "数码",
+      "city": "厦门"
+    },
+    {
+      "month": 10,
+      "city": "福州"
+    }
+  ],
+  [
+    "重新分析，9月哪个渠道订单量最高",
+    {
+      "city": "厦门",
+      "category": "户外"
+    },
+    {
+      "month": 9,
+      "metric": "orders",
+      "group": "channel",
+      "limit": 1
+    }
+  ],
+  [
+    "漳州7月净销售额",
+    null,
+    null
+  ],
+  [
+    "无线鼠标在福州的毛利是多少",
+    null,
+    null
+  ],
+  [
+    "只看南平",
+    {
+      "month": 8,
+      "metric": "orders"
+    },
+    null
+  ],
+  [
+    "七月和八月销售额对比",
+    null,
+    null
+  ],
+  [
+    "只看降噪耳机保护套的订单量",
+    null,
+    null
+  ],
+  [
+    "本季度哪个渠道退货率最高",
+    null,
+    null
+  ]
+]

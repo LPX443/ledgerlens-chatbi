@@ -7,8 +7,8 @@ jobs:
     if: github.ref != 'refs/heads/gh-pages'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
       - run: python -m pip install -r requirements.txt
@@ -18,13 +18,22 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Start isolated MySQL, seed ledger and serve FastAPI
         run: |
           python3 -m tools.compose_env
           docker compose config -q
           docker compose up --build -d
-          curl --fail --silent --retry 15 --retry-connrefused --retry-delay 2 http://127.0.0.1:8721/api/meta | jq -e '.db == "MySQL"'
+      - name: Wait for the published API after container initialization
+        run: |
+          docker compose ps -a
+          curl -fsS --retry 20 --retry-all-errors --retry-delay 2 -o /tmp/meta.json http://127.0.0.1:8721/api/meta
+          jq -e '.db == "MySQL"' /tmp/meta.json
+      - name: Report service errors
+        if: failure()
+        run: |
+          docker compose ps -a
+          docker compose logs --tail=50 seed web
       - name: Verify totals, read-only role, followups and Excel
         run: |
           docker compose exec -T web python - < tools/check_mysql.py
@@ -32,3 +41,4 @@ jobs:
       - name: Remove temporary services
         if: always()
         run: docker compose down -v
+

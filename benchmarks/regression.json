@@ -1,0 +1,113 @@
+[
+  [
+    "帮忙列出十一月净销售额最高的三款商品",
+    null,
+    {
+      "limit": 3
+    }
+  ],
+  [
+    "泉州十月份的订单量，按渠道拆开",
+    null,
+    {
+      "month": 10,
+      "metric": "orders",
+      "city": "泉州",
+      "group": "channel"
+    }
+  ],
+  [
+    "九月家居类商品的毛利排名",
+    null,
+    {
+      "month": 9,
+      "metric": "profit",
+      "category": "家居"
+    }
+  ],
+  [
+    "6 月厦门各渠道退款金额",
+    null,
+    {
+      "month": 6,
+      "metric": "refund",
+      "city": "厦门",
+      "group": "channel"
+    }
+  ],
+  [
+    "只看福州",
+    {
+      "month": 9,
+      "metric": "aov",
+      "group": "channel"
+    },
+    {
+      "month": 9,
+      "metric": "aov",
+      "group": "channel",
+      "city": "福州"
+    }
+  ],
+  [
+    "那上个月呢？",
+    {
+      "month": 8,
+      "metric": "profit",
+      "city": "厦门",
+      "group": "category"
+    },
+    {
+      "month": 7,
+      "metric": "profit",
+      "city": "厦门",
+      "group": "category"
+    }
+  ],
+  [
+    "改成按城市看",
+    {
+      "month": 10,
+      "metric": "orders",
+      "city": "泉州",
+      "group": "channel"
+    },
+    {
+      "month": 10,
+      "metric": "orders",
+      "group": "city"
+    }
+  ],
+  [
+    "把福州的筛选去掉，保留电商平台",
+    {
+      "month": 10,
+      "city": "福州",
+      "channel": "电商平台"
+    },
+    {
+      "month": 10,
+      "channel": "电商平台"
+    }
+  ],
+  [
+    "三明市11月的销售额是多少？",
+    null,
+    null
+  ],
+  [
+    "11月手机壳的销售额是多少？",
+    null,
+    null
+  ],
+  [
+    "11月1日至15日的订单量",
+    null,
+    null
+  ],
+  [
+    "福州11月销售额同比增长多少？",
+    null,
+    null
+  ]
+]
