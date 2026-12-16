@@ -75,6 +75,7 @@ function reportError(e){
  $("error").textContent=e.message+(result?" 下方保留上次结果。":"");
 }
 async function request(path,body,download=false){
+ if(window.ledgerDemo) return window.ledgerDemo(path,body);
  const opts=body?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}:{};
  const r=await fetch("/api/"+path,opts);
  if(!r.ok){
@@ -135,6 +136,7 @@ $("group").onchange=e=>change({group:e.target.value,limit:0},"按"+meta.groups[e
 $("sort").onchange=e=>change({sort:e.target.value,limit:0},meta.sorts[e.target.value]);
 $("export").onclick=async()=>{
  const plan=result.plan;
+ $("export").disabled=true;
  try{
   const file=await request("export",plan,true);
   const link=el("a");
@@ -142,7 +144,7 @@ $("export").onclick=async()=>{
   link.download="经营分析_2026年"+plan.month+"月_"+meta.metrics[plan.metric]+".xlsx";
   link.click();
   setTimeout(()=>URL.revokeObjectURL(link.href),20000);
- }catch(e){reportError(e)}
+ }catch(e){reportError(e)}finally{$("export").disabled=busy}
 };
 function filterDialog(){
  openDialog("调整分析条件");
@@ -186,7 +188,7 @@ $("source").onclick=()=>{
  content.append(el("p","数据由固定种子生成，共 23,366 笔模拟订单，覆盖福州、厦门、泉州的 9 个销售网点和 10 款商品。"),
  el("p","可选 2026 年 6 至 11 月，5 月仅用于 6 月的环比。每次只分析一个月份和一个指标。"),
  el("p","当前使用 "+meta.db+"。"+(meta.model?"可选模型 "+meta.model+"。":"当前使用本地规则解析。")),
- el("p","点击下方任一示例可重新开始查询。"));
+ el("p",window.ledgerDemo?"在线版使用浏览器规则。完整源码提供 FastAPI 和本地 Qwen3 4B。选择示例开始新查询。":"点击下方任一示例可重新开始查询。"));
  for(const q of meta.examples)content.append(button(q,()=>{modal.close();ask(q,true)},"row"));
 };
 $("history").onclick=()=>{
@@ -323,7 +325,7 @@ function renderTable(){
 function renderTrace(){
  const p=result.plan;
  const trace=result.trace;
- const method=trace?(trace.proposed?"模型提案 + 参数校验":"本地规则"):"结构化筛选";
+ const method=trace?(trace.proposed?"模型提案 + 参数校验":(window.ledgerDemo?"浏览器规则":"本地规则")):"结构化筛选";
  $("definition").textContent=meta.definitions[p.metric];
  $("steps").textContent=[result.label,method,meta.groups[p.group]+"分组",meta.sorts[p.sort],result.engine+" 只读查询",result.count+" 行",result.elapsed+" ms"].join("　/　");
  $("sql").textContent=result.sql;
@@ -345,9 +347,15 @@ $("sqlTab").onclick=()=>selectTab(true);
 async function boot(){
  locked(true);
  meta=await request("meta");
- const modes={rules:"本地规则"};
+ const modes={rules:window.ledgerDemo?"浏览器规则":"本地规则"};
  if(meta.model)modes.model=meta.remote?"远程模型":meta.model.includes("qwen3")?"Qwen3 4B":"本地模型";
  options($("mode"),modes,meta.model&&!meta.remote?"model":"rules");
+ if(window.ledgerDemo){
+   $("mode").hidden=true;
+   const badge=el("span","浏览器规则","runtime-name");
+   badge.title="使用浏览器规则解析中文问题。本地完整版支持 Qwen3 4B。";
+   $("submit").before(badge);
+ }
  options($("group"),meta.groups,"product");
  options($("sort"),meta.sorts,"fall");
  showSuggestions();

@@ -12,3 +12,5 @@ __pycache__/
 *.pdf
 *.docx
 node_modules/
+
+/site/

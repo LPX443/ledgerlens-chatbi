@@ -139,3 +139,9 @@ dialog::backdrop{background:#112e4245;backdrop-filter:blur(2px)}
 @media(max-width:400px){.top button svg{display:none}.top button{padding:0 5px}.metric:first-child .big{font-size:19px}.metric{padding:9px}.tabs{gap:6px}}
 @media print{header,.ask,.top button,.toggle,.link,footer,#scope button,select{display:none}body{background:white}.wrap{width:100%}.panel{break-inside:avoid}.charts{display:block}.panel{margin-bottom:14px}}
 
+
+.source-link,footer a{font-size:13px;color:var(--teal);text-decoration:none}
+.source-link:hover,footer a:hover{text-decoration:underline}
+.runtime-name{color:#487069;white-space:nowrap;font-size:13px;margin:0 7px 0 auto}
+#loading{padding:60px 10px;text-align:center;color:var(--muted)}
+@media(max-width:430px){.source-link{font-size:12px}nav .quiet{padding:0 5px}.runtime-name{margin-left:0;margin-right:auto}}
