@@ -1,0 +1,14 @@
+.venv*/
+.env*
+.local/
+*.db*
+*.sqlite*
+*.log
+*.py[cod]
+__pycache__/
+.ruff_cache/
+*.gguf
+*.xlsx
+*.pdf
+*.docx
+node_modules/

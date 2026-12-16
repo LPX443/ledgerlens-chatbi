@@ -1,0 +1,38 @@
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+      MYSQL_DATABASE: ledger
+      MYSQL_USER: loader
+      MYSQL_PASSWORD: ${LOADER_PASSWORD:?Run python -m tools.compose_env}
+      ANALYST_PASSWORD: ${ANALYST_PASSWORD:?Run python -m tools.compose_env}
+    volumes:
+      - ledger_data:/var/lib/mysql
+      - ./tools/analyst.sh:/docker-entrypoint-initdb.d/01-analyst.sh:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--silent"]
+      interval: 4s
+      retries: 35
+      timeout: 4s
+  seed:
+    build: .
+    command: ["python", "-m", "ledger.data"]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      BI_MYSQL_HOST: db
+      LOADER_PASSWORD: ${LOADER_PASSWORD}
+  web:
+    build: .
+    depends_on:
+      seed:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:8721:8720"
+    environment:
+      BI_MYSQL_HOST: db
+      ANALYST_PASSWORD: ${ANALYST_PASSWORD}
+volumes:
+  ledger_data:

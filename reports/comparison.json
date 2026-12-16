@@ -1,0 +1,997 @@
+{
+  "rules": {
+    "matches": 8,
+    "total": 12,
+    "cases": [
+      {
+        "question": "11月销售额为什么下降？降额最大的三款商品",
+        "expected": {
+          "month": 11,
+          "metric": "sales",
+          "group": "product",
+          "sort": "fall",
+          "limit": 3,
+          "city": "",
+          "channel": "",
+          "category": "",
+          "product": ""
+        },
+        "actual": {
+          "month": 11,
+          "metric": "sales",
+          "group": "product",
+          "sort": "fall",
+          "limit": 3,
+          "city": "",
+          "channel": "",
+          "category": "",
+          "product": ""
+        },
+        "correct": true,
+        "trace": {
+          "model": null,
+          "proposed": null,
+          "explicit": {
+            "month": 11,
+            "metric": "sales",
+            "group": "product",
+            "limit": 3,
+            "sort": "fall"
+          },
+          "inherited": [],
+          "warning": ""
+        },
+        "summary": "11 月净销售额 ¥804,750.87，环比减少 ¥224,666.19（21.8%）。降噪耳机、露营帐篷、机械键盘合计减少 ¥280,201.34，其余商品净增 ¥55,535.15。"
+      },
+      {
+        "question": "10月各渠道订单量",
+        "expected": {
+          "month": 10,
+          "metric": "orders",
+          "group": "channel",
+          "sort": "value",
+          "limit": 0,
+          "city": "",
+          "channel": "",
+          "category": "",
+          "product": ""
+        },
+        "actual": {
+          "month": 10,
+          "metric": "orders",
+          "group": "channel",
+          "sort": "value",
+          "limit": 0,
+          "city": "",
+          "channel": "",
+          "category": "",
+          "product": ""
+        },
+        "correct": true,
+        "trace": {
+          "model": null,
+          "proposed": null,
+          "explicit": {
+            "month": 10,
+            "channel": "",
+            "metric": "orders",
+            "group": "channel",
+            "limit": 0,
+            "sort": "value"
+          },
+          "inherited": [],
+          "warning": ""
+        },
+        "summary": "10 月订单量 3,768 单，环比增加 552 单（17.2%）。电商平台排名第一，订单量为 1,732 单。"
+      },
+      {
+        "question": "厦门11月哪个品类毛利最高？",
+        "expected": {
+          "month": 11,
+          "metric": "profit",
+          "group": "category",
+          "sort": "value",
+          "limit": 1,
+          "city": "厦门",
+          "channel": "",
+          "category": "",
+          "product": ""
+        },
+        "actual": {
+          "month": 11,
+          "metric": "profit",
+          "group": "category",
+          "sort": "value",
+          "limit": 1,
+          "city": "厦门",
+          "channel": "",
+          "category": "",
+          "product": ""
+        },
+        "correct": true,
+        "trace": {
+          "model": null,
+          "proposed": null,
+          "explicit": {
+            "month": 11,
+            "city": "厦门",
+            "metric": "profit",
+            "group": "category",
+            "limit": 1,
+            "sort": "value"
+          },
+          "inherited": [],
+          "warning": ""
+        },
+        "summary": "11 月商品毛利 ¥99,811.26，环比减少 ¥24,887.53（20.0%）。数码排名第一，商品毛利为 ¥52,014.49。"
+      },
+      {
+        "question": "九月福州退款额前五款商品",
+        "expected": {
+          "month": 9,
+          "metric": "refund",
+          "group": "product",
+          "sort": "value",
+          "limit": 5,
+          "city": "福州",
+          "channel": "",
+          "category": "",
+          "product": ""
+        },
+        "actual": {
+          "month": 9,
+          "metric": "refund",
+          "group": "product",
+          "sort": "value",
+          "limit": 5,
+          "city": "福州",
+          "channel": "",
+          "category": "",
+          "product": ""
+        },
+        "correct": true,
+        "trace": {
+          "model": null,
+          "proposed": null,
+          "explicit": {
+            "month": 9,
+            "city": "福州",
+            "metric": "refund",
+            "group": "product",
+            "limit": 5,
+            "sort": "value"
+          },
+          "inherited": [],
+          "warning": ""
+        },
+        "summary": "9 月退款额 ¥16,099.87，环比增加 ¥1,759.58（12.3%）。降噪耳机排名第一，退款额为 ¥2,960.55。"
+      },
+      {
+        "question": "各渠道客单价",
+        "expected": {
+          "month": 11,
+          "metric": "aov",
+          "group": "channel",
+          "sort": "value",
+          "limit": 0,
+          "city": "",
+          "channel": "",
+          "category": "",
+          "product": ""
+        },
+        "actual": {
+          "month": 11,
+          "metric": "aov",
+          "group": "channel",
+          "sort": "value",
+          "limit": 0,
+          "city": "",
+          "channel": "",
+          "category": "",
+          "product": ""
+        },
+        "correct": true,
+        "trace": {
+          "model": null,
+          "proposed": null,
+          "explicit": {
+            "channel": "",
+            "metric": "aov",
+            "group": "channel",
+            "limit": 0,
+            "sort": "value"
+          },
+          "inherited": [],
+          "warning": ""
+        },
+        "summary": "11 月客单价 ¥222.43，环比减少 ¥50.77（18.6%）。自营商城排名第一，客单价为 ¥230.76。"
+      },
+      {
+        "question": "数码品类按城市看净销售额",
+        "expected": {
+          "month": 11,
+          "metric": "sales",
+          "group": "city",
+          "sort": "value",
+          "limit": 0,
+          "city": "",
+          "channel": "",
+          "category": "数码",
+          "product": ""
+        },
+        "actual": {
+          "month": 11,
+          "metric": "sales",
+          "group": "city",
+          "sort": "value",
+          "limit": 0,
+          "city": "",
+          "channel": "",
+          "category": "数码",
+          "product": ""
+        },
+        "correct": true,
+        "trace": {
+          "model": null,
+          "proposed": null,
+          "explicit": {
+            "category": "数码",
+            "metric": "sales",
+            "group": "city",
+            "limit": 0,
+            "sort": "value"
+          },
+          "inherited": [],
+          "warning": ""
+        },
+        "summary": "11 月净销售额 ¥409,393.32，环比减少 ¥176,041.73（30.1%）。福州排名第一，净销售额为 ¥170,242.89。"
+      },
+      {
+        "question": "8月泉州自营商城商品毛利前三",
+        "expected": {
+          "month": 8,
+          "metric": "profit",
+          "group": "product",
+          "sort": "value",
+          "limit": 3,
+          "city": "泉州",
+          "channel": "自营商城",
+          "category": "",
+          "product": ""
+        },
+        "actual": {
+          "month": 8,
+          "metric": "profit",
+          "group": "product",
+          "sort": "value",
+          "limit": 3,
+          "city": "泉州",
+          "channel": "自营商城",
+          "category": "",
+          "product": ""
+        },
+        "correct": true,
+        "trace": {
+          "model": null,
+          "proposed": null,
+          "explicit": {
+            "month": 8,
+            "city": "泉州",
+            "channel": "自营商城",
+            "metric": "profit",
+            "group": "product",
+            "limit": 3,
+            "sort": "value"
+          },
+          "inherited": [],
+          "warning": ""
+        },
+        "summary": "8 月商品毛利 ¥23,243.16，环比增加 ¥5,569.39（31.5%）。降噪耳机排名第一，商品毛利为 ¥6,783.59。"
+      },
+      {
+        "question": "六月电商平台收入增加最多的两款商品",
+        "expected": {
+          "month": 6,
+          "metric": "sales",
+          "group": "product",
+          "sort": "rise",
+          "limit": 2,
+          "city": "",
+          "channel": "电商平台",
+          "category": "",
+          "product": ""
+        },
+        "actual": {
+          "month": 6,
+          "metric": "sales",
+          "group": "product",
+          "sort": "rise",
+          "limit": 2,
+          "city": "",
+          "channel": "电商平台",
+          "category": "",
+          "product": ""
+        },
+        "correct": true,
+        "trace": {
+          "model": null,
+          "proposed": null,
+          "explicit": {
+            "month": 6,
+            "channel": "电商平台",
+            "metric": "sales",
+            "group": "product",
+            "limit": 2,
+            "sort": "rise"
+          },
+          "inherited": [],
+          "warning": ""
+        },
+        "summary": "6 月净销售额 ¥389,485.71，环比增加 ¥44,768.76（13.0%）。护眼台灯、机械键盘合计增加 ¥19,949.84，其余商品净增 ¥24,818.92。"
+      },
+      {
+        "question": "按销售途径拆分营业额",
+        "expected": {
+          "month": 11,
+          "metric": "sales",
+          "group": "channel",
+          "sort": "value",
+          "limit": 0,
+          "city": "",
+          "channel": "",
+          "category": "",
+          "product": ""
+        },
+        "actual": {
+          "month": 11,
+          "metric": "sales",
+          "group": "product",
+          "sort": "value",
+          "limit": 0,
+          "city": "",
+          "channel": "",
+          "category": "",
+          "product": ""
+        },
+        "correct": false,
+        "trace": {
+          "model": null,
+          "proposed": null,
+          "explicit": {
+            "metric": "sales",
+            "limit": 0,
+            "sort": "value"
+          },
+          "inherited": [],
+          "warning": ""
+        },
+        "summary": "11 月净销售额 ¥804,750.87，环比减少 ¥224,666.19（21.8%）。降噪耳机排名第一，净销售额为 ¥139,612.30。"
+      },
+      {
+        "question": "顾客一笔交易平均花多少钱",
+        "expected": {
+          "month": 11,
+          "metric": "aov",
+          "group": "product",
+          "sort": "value",
+          "limit": 0,
+          "city": "",
+          "channel": "",
+          "category": "",
+          "product": ""
+        },
+        "actual": null,
+        "correct": false,
+        "detail": "请说明要看的指标或分组，例如“厦门 11 月按渠道看销售额”。"
+      },
+      {
+        "question": "把十月份的营收按售卖地点所在的市分开",
+        "expected": {
+          "month": 10,
+          "metric": "sales",
+          "group": "city",
+          "sort": "value",
+          "limit": 0,
+          "city": "",
+          "channel": "",
+          "category": "",
+          "product": ""
+        },
+        "actual": {
+          "month": 10,
+          "metric": "sales",
+          "group": "product",
+          "sort": "value",
+          "limit": 0,
+          "city": "",
+          "channel": "",
+          "category": "",
+          "product": ""
+        },
+        "correct": false,
+        "trace": {
+          "model": null,
+          "proposed": null,
+          "explicit": {
+            "month": 10,
+            "metric": "sales",
+            "limit": 0,
+            "sort": "value"
+          },
+          "inherited": [],
+          "warning": ""
+        },
+        "summary": "10 月净销售额 ¥1,029,417.06，环比增加 ¥139,474.74（15.7%）。降噪耳机排名第一，净销售额为 ¥275,698.35。"
+      },
+      {
+        "question": "哪些单品环比少赚得最多？看前三名",
+        "expected": {
+          "month": 11,
+          "metric": "profit",
+          "group": "product",
+          "sort": "fall",
+          "limit": 3,
+          "city": "",
+          "channel": "",
+          "category": "",
+          "product": ""
+        },
+        "actual": null,
+        "correct": false,
+        "detail": "请明确按增加额还是减少额排名。"
+      }
+    ]
+  },
+  "model": "qwen3-4b-local",
+  "assisted": {
+    "matches": 12,
+    "total": 12,
+    "cases": [
+      {
+        "question": "11月销售额为什么下降？降额最大的三款商品",
+        "expected": {
+          "month": 11,
+          "metric": "sales",
+          "group": "product",
+          "sort": "fall",
+          "limit": 3,
+          "city": "",
+          "channel": "",
+          "category": "",
+          "product": ""
+        },
+        "actual": {
+          "month": 11,
+          "metric": "sales",
+          "group": "product",
+          "sort": "fall",
+          "limit": 3,
+          "city": "",
+          "channel": "",
+          "category": "",
+          "product": ""
+        },
+        "correct": true,
+        "trace": {
+          "model": "qwen3-4b-local",
+          "proposed": {
+            "month": 11,
+            "metric": "sales",
+            "group": "product",
+            "sort": "fall",
+            "limit": 3
+          },
+          "explicit": {
+            "month": 11,
+            "metric": "sales",
+            "group": "product",
+            "limit": 3,
+            "sort": "fall"
+          },
+          "inherited": [],
+          "warning": ""
+        },
+        "summary": "11 月净销售额 ¥804,750.87，环比减少 ¥224,666.19（21.8%）。降噪耳机、露营帐篷、机械键盘合计减少 ¥280,201.34，其余商品净增 ¥55,535.15。"
+      },
+      {
+        "question": "10月各渠道订单量",
+        "expected": {
+          "month": 10,
+          "metric": "orders",
+          "group": "channel",
+          "sort": "value",
+          "limit": 0,
+          "city": "",
+          "channel": "",
+          "category": "",
+          "product": ""
+        },
+        "actual": {
+          "month": 10,
+          "metric": "orders",
+          "group": "channel",
+          "sort": "value",
+          "limit": 0,
+          "city": "",
+          "channel": "",
+          "category": "",
+          "product": ""
+        },
+        "correct": true,
+        "trace": {
+          "model": "qwen3-4b-local",
+          "proposed": {
+            "month": 10,
+            "metric": "orders",
+            "group": "channel",
+            "sort": "value",
+            "limit": 10
+          },
+          "explicit": {
+            "month": 10,
+            "channel": "",
+            "metric": "orders",
+            "group": "channel",
+            "limit": 0,
+            "sort": "value"
+          },
+          "inherited": [],
+          "warning": "已根据问题及上下文校正模型提案中的排名数量。"
+        },
+        "summary": "10 月订单量 3,768 单，环比增加 552 单（17.2%）。电商平台排名第一，订单量为 1,732 单。"
+      },
+      {
+        "question": "厦门11月哪个品类毛利最高？",
+        "expected": {
+          "month": 11,
+          "metric": "profit",
+          "group": "category",
+          "sort": "value",
+          "limit": 1,
+          "city": "厦门",
+          "channel": "",
+          "category": "",
+          "product": ""
+        },
+        "actual": {
+          "month": 11,
+          "metric": "profit",
+          "group": "category",
+          "sort": "value",
+          "limit": 1,
+          "city": "厦门",
+          "channel": "",
+          "category": "",
+          "product": ""
+        },
+        "correct": true,
+        "trace": {
+          "model": "qwen3-4b-local",
+          "proposed": {
+            "month": 11,
+            "metric": "profit",
+            "group": "category",
+            "sort": "value",
+            "limit": 1
+          },
+          "explicit": {
+            "month": 11,
+            "city": "厦门",
+            "metric": "profit",
+            "group": "category",
+            "limit": 1,
+            "sort": "value"
+          },
+          "inherited": [],
+          "warning": ""
+        },
+        "summary": "11 月商品毛利 ¥99,811.26，环比减少 ¥24,887.53（20.0%）。数码排名第一，商品毛利为 ¥52,014.49。"
+      },
+      {
+        "question": "九月福州退款额前五款商品",
+        "expected": {
+          "month": 9,
+          "metric": "refund",
+          "group": "product",
+          "sort": "value",
+          "limit": 5,
+          "city": "福州",
+          "channel": "",
+          "category": "",
+          "product": ""
+        },
+        "actual": {
+          "month": 9,
+          "metric": "refund",
+          "group": "product",
+          "sort": "value",
+          "limit": 5,
+          "city": "福州",
+          "channel": "",
+          "category": "",
+          "product": ""
+        },
+        "correct": true,
+        "trace": {
+          "model": "qwen3-4b-local",
+          "proposed": {
+            "month": 9,
+            "metric": "refund",
+            "group": "product",
+            "sort": "value",
+            "limit": 5,
+            "city": "福州"
+          },
+          "explicit": {
+            "month": 9,
+            "city": "福州",
+            "metric": "refund",
+            "group": "product",
+            "limit": 5,
+            "sort": "value"
+          },
+          "inherited": [],
+          "warning": ""
+        },
+        "summary": "9 月退款额 ¥16,099.87，环比增加 ¥1,759.58（12.3%）。降噪耳机排名第一，退款额为 ¥2,960.55。"
+      },
+      {
+        "question": "各渠道客单价",
+        "expected": {
+          "month": 11,
+          "metric": "aov",
+          "group": "channel",
+          "sort": "value",
+          "limit": 0,
+          "city": "",
+          "channel": "",
+          "category": "",
+          "product": ""
+        },
+        "actual": {
+          "month": 11,
+          "metric": "aov",
+          "group": "channel",
+          "sort": "value",
+          "limit": 0,
+          "city": "",
+          "channel": "",
+          "category": "",
+          "product": ""
+        },
+        "correct": true,
+        "trace": {
+          "model": "qwen3-4b-local",
+          "proposed": {
+            "metric": "aov",
+            "group": "channel",
+            "sort": "value"
+          },
+          "explicit": {
+            "channel": "",
+            "metric": "aov",
+            "group": "channel",
+            "limit": 0,
+            "sort": "value"
+          },
+          "inherited": [],
+          "warning": ""
+        },
+        "summary": "11 月客单价 ¥222.43，环比减少 ¥50.77（18.6%）。自营商城排名第一，客单价为 ¥230.76。"
+      },
+      {
+        "question": "数码品类按城市看净销售额",
+        "expected": {
+          "month": 11,
+          "metric": "sales",
+          "group": "city",
+          "sort": "value",
+          "limit": 0,
+          "city": "",
+          "channel": "",
+          "category": "数码",
+          "product": ""
+        },
+        "actual": {
+          "month": 11,
+          "metric": "sales",
+          "group": "city",
+          "sort": "value",
+          "limit": 0,
+          "city": "",
+          "channel": "",
+          "category": "数码",
+          "product": ""
+        },
+        "correct": true,
+        "trace": {
+          "model": "qwen3-4b-local",
+          "proposed": {
+            "month": 11,
+            "metric": "sales",
+            "group": "city",
+            "category": "数码"
+          },
+          "explicit": {
+            "category": "数码",
+            "metric": "sales",
+            "group": "city",
+            "limit": 0,
+            "sort": "value"
+          },
+          "inherited": [],
+          "warning": ""
+        },
+        "summary": "11 月净销售额 ¥409,393.32，环比减少 ¥176,041.73（30.1%）。福州排名第一，净销售额为 ¥170,242.89。"
+      },
+      {
+        "question": "8月泉州自营商城商品毛利前三",
+        "expected": {
+          "month": 8,
+          "metric": "profit",
+          "group": "product",
+          "sort": "value",
+          "limit": 3,
+          "city": "泉州",
+          "channel": "自营商城",
+          "category": "",
+          "product": ""
+        },
+        "actual": {
+          "month": 8,
+          "metric": "profit",
+          "group": "product",
+          "sort": "value",
+          "limit": 3,
+          "city": "泉州",
+          "channel": "自营商城",
+          "category": "",
+          "product": ""
+        },
+        "correct": true,
+        "trace": {
+          "model": "qwen3-4b-local",
+          "proposed": {
+            "month": 8,
+            "metric": "profit",
+            "group": "product",
+            "sort": "value",
+            "limit": 3,
+            "city": "泉州",
+            "channel": "自营商城"
+          },
+          "explicit": {
+            "month": 8,
+            "city": "泉州",
+            "channel": "自营商城",
+            "metric": "profit",
+            "group": "product",
+            "limit": 3,
+            "sort": "value"
+          },
+          "inherited": [],
+          "warning": ""
+        },
+        "summary": "8 月商品毛利 ¥23,243.16，环比增加 ¥5,569.39（31.5%）。降噪耳机排名第一，商品毛利为 ¥6,783.59。"
+      },
+      {
+        "question": "六月电商平台收入增加最多的两款商品",
+        "expected": {
+          "month": 6,
+          "metric": "sales",
+          "group": "product",
+          "sort": "rise",
+          "limit": 2,
+          "city": "",
+          "channel": "电商平台",
+          "category": "",
+          "product": ""
+        },
+        "actual": {
+          "month": 6,
+          "metric": "sales",
+          "group": "product",
+          "sort": "rise",
+          "limit": 2,
+          "city": "",
+          "channel": "电商平台",
+          "category": "",
+          "product": ""
+        },
+        "correct": true,
+        "trace": {
+          "model": "qwen3-4b-local",
+          "proposed": {
+            "month": 6,
+            "metric": "sales",
+            "group": "product",
+            "sort": "rise",
+            "limit": 2,
+            "city": "福州",
+            "channel": "电商平台",
+            "category": "数码"
+          },
+          "explicit": {
+            "month": 6,
+            "channel": "电商平台",
+            "metric": "sales",
+            "group": "product",
+            "limit": 2,
+            "sort": "rise"
+          },
+          "inherited": [],
+          "warning": "已根据问题及上下文校正模型提案中的城市、品类。"
+        },
+        "summary": "6 月净销售额 ¥389,485.71，环比增加 ¥44,768.76（13.0%）。护眼台灯、机械键盘合计增加 ¥19,949.84，其余商品净增 ¥24,818.92。"
+      },
+      {
+        "question": "按销售途径拆分营业额",
+        "expected": {
+          "month": 11,
+          "metric": "sales",
+          "group": "channel",
+          "sort": "value",
+          "limit": 0,
+          "city": "",
+          "channel": "",
+          "category": "",
+          "product": ""
+        },
+        "actual": {
+          "month": 11,
+          "metric": "sales",
+          "group": "channel",
+          "sort": "value",
+          "limit": 0,
+          "city": "",
+          "channel": "",
+          "category": "",
+          "product": ""
+        },
+        "correct": true,
+        "trace": {
+          "model": "qwen3-4b-local",
+          "proposed": {
+            "metric": "sales",
+            "group": "channel",
+            "sort": "value"
+          },
+          "explicit": {
+            "metric": "sales",
+            "limit": 0,
+            "sort": "value"
+          },
+          "inherited": [],
+          "warning": ""
+        },
+        "summary": "11 月净销售额 ¥804,750.87，环比减少 ¥224,666.19（21.8%）。电商平台排名第一，净销售额为 ¥358,945.43。"
+      },
+      {
+        "question": "顾客一笔交易平均花多少钱",
+        "expected": {
+          "month": 11,
+          "metric": "aov",
+          "group": "product",
+          "sort": "value",
+          "limit": 0,
+          "city": "",
+          "channel": "",
+          "category": "",
+          "product": ""
+        },
+        "actual": {
+          "month": 11,
+          "metric": "aov",
+          "group": "product",
+          "sort": "value",
+          "limit": 0,
+          "city": "",
+          "channel": "",
+          "category": "",
+          "product": ""
+        },
+        "correct": true,
+        "trace": {
+          "model": "qwen3-4b-local",
+          "proposed": {
+            "metric": "aov",
+            "group": "product",
+            "sort": "value",
+            "limit": 10
+          },
+          "explicit": {},
+          "inherited": [],
+          "warning": "已根据问题及上下文校正模型提案中的排名数量。"
+        },
+        "summary": "11 月客单价 ¥222.43，环比减少 ¥50.77（18.6%）。露营帐篷排名第一，客单价为 ¥571.46。"
+      },
+      {
+        "question": "把十月份的营收按售卖地点所在的市分开",
+        "expected": {
+          "month": 10,
+          "metric": "sales",
+          "group": "city",
+          "sort": "value",
+          "limit": 0,
+          "city": "",
+          "channel": "",
+          "category": "",
+          "product": ""
+        },
+        "actual": {
+          "month": 10,
+          "metric": "sales",
+          "group": "city",
+          "sort": "value",
+          "limit": 0,
+          "city": "",
+          "channel": "",
+          "category": "",
+          "product": ""
+        },
+        "correct": true,
+        "trace": {
+          "model": "qwen3-4b-local",
+          "proposed": {
+            "month": 10,
+            "metric": "sales",
+            "group": "city",
+            "sort": "value",
+            "limit": 10
+          },
+          "explicit": {
+            "month": 10,
+            "metric": "sales",
+            "limit": 0,
+            "sort": "value"
+          },
+          "inherited": [],
+          "warning": "已根据问题及上下文校正模型提案中的排名数量。"
+        },
+        "summary": "10 月净销售额 ¥1,029,417.06，环比增加 ¥139,474.74（15.7%）。福州排名第一，净销售额为 ¥437,299.20。"
+      },
+      {
+        "question": "哪些单品环比少赚得最多？看前三名",
+        "expected": {
+          "month": 11,
+          "metric": "profit",
+          "group": "product",
+          "sort": "fall",
+          "limit": 3,
+          "city": "",
+          "channel": "",
+          "category": "",
+          "product": ""
+        },
+        "actual": {
+          "month": 11,
+          "metric": "profit",
+          "group": "product",
+          "sort": "fall",
+          "limit": 3,
+          "city": "",
+          "channel": "",
+          "category": "",
+          "product": ""
+        },
+        "correct": true,
+        "trace": {
+          "model": "qwen3-4b-local",
+          "proposed": {
+            "metric": "profit",
+            "group": "product",
+            "sort": "fall",
+            "limit": 3
+          },
+          "explicit": {
+            "group": "product",
+            "limit": 3
+          },
+          "inherited": [],
+          "warning": ""
+        },
+        "summary": "11 月商品毛利 ¥282,036.87，环比减少 ¥80,743.19（22.3%）。降噪耳机、露营帐篷、机械键盘合计减少 ¥97,911.34，其余商品净增 ¥17,168.15。"
+      }
+    ]
+  }
+}
