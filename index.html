@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LedgerLens · 企业智能数据分析助手</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="static/style.css">
+<script defer src="static/vendor/echarts.min.js"></script>
+
+<script defer src="static/vendor/sql-wasm.js"></script>
+<script defer src="demo.js"></script>
+<script defer src="export.js"></script>
+<script defer src="static/app.js"></script>
+</head>
+<body>
+<header><nav class="wrap">
+ <div class="brand"><span class="mark"><i></i><i></i><i></i></span>LedgerLens</div>
+ <span class="sep"></span><span class="branddesc">ChatBI 在线演示</span>
+ <div class="flex"></div>
+ <a class="source-link" href="https://github.com/LPX443/ledgerlens-chatbi" target="_blank" rel="noopener">GitHub 源码 ↗</a>
+ <button id="source" class="quiet" data-icon="database">零售模拟库</button>
+ <button id="history" class="quiet" data-icon="history">查询记录</button>
+ <button id="guide" class="quiet" data-icon="book">指标口径</button>
+</nav></header>
+<main class="wrap">
+ <section class="top">
+  <h1>经营分析</h1>
+  <button id="period" data-icon="calendar" class="subtle"></button>
+  <div class="flex"></div>
+  <button id="filters" data-icon="sliders">筛选</button>
+  <button id="export" data-icon="download" class="primary">导出 Excel</button>
+ </section>
+ <div id="scope" hidden></div>
+ <section class="ask">
+  <form id="question">
+   <span class="askstar" data-icon="star"></span>
+   <input id="input" maxlength="200" aria-label="输入经营问题" autocomplete="off" placeholder="输入问题，或继续追问上一次的分析…">
+   <select id="mode" aria-label="解析方式"></select>
+   <button class="primary" type="submit" id="submit"><span id="submitText">分析</span><span data-icon="arrow"></span></button>
+  </form>
+  <div class="prompts"><span id="promptLabel">试着问</span><div id="examples"></div><button class="link" id="more" data-icon="rotate">换一组</button></div>
+ </section>
+ <div id="error" role="alert" hidden></div>
+ <p id="loading" role="status">正在载入 23,366 笔模拟订单…</p><div id="result" hidden>
+  <section id="metrics" aria-label="切换核心指标"></section>
+  <section class="insight">
+   <div class="intro"><span data-icon="star"></span><strong>分析结论</strong></div>
+   <div class="flex"><span id="summary" aria-live="polite"></span><small id="note"></small></div>
+   <button class="link" id="basis">查看 SQL <span data-icon="right"></span></button>
+  </section>
+  <div class="charts">
+   <section class="panel">
+    <div class="head">
+     <h2 id="trendTitle">每日趋势</h2><div class="flex"></div>
+     <div class="toggle"><button id="day" class="active">按日</button><button id="acc">累计</button></div>
+    </div>
+    <div id="legend"></div>
+    <div id="trend" aria-label="两个月的趋势图" role="img"></div>
+   </section>
+   <section class="panel ranks">
+    <div class="head">
+     <h2 id="rankTitle">商品排名</h2><div class="flex"></div>
+     <select id="group" aria-label="分组方式"></select>
+    </div>
+    <div id="rankCaption"></div>
+    <div id="bars"></div>
+    <div class="foot"><span id="attribution"></span><button class="link" id="details">全部明细 <span data-icon="right"></span></button></div>
+   </section>
+  </div>
+  <section class="panel tablepanel" id="records">
+   <div class="head tabs">
+    <button class="selected" id="tableTab">分组明细</button><button id="sqlTab">查询依据</button><div class="flex"></div>
+    <select id="sort" aria-label="排名依据"></select>
+   </div>
+   <div id="dataTable" class="scroll"><table><thead></thead><tbody></tbody></table></div>
+   <div id="queryInfo" hidden>
+    <p id="definition"></p>
+    <div id="steps"></div>
+    <pre id="sql"></pre><p id="params"></p>
+    <details><summary>查看解析过程</summary><pre id="trace"></pre></details>
+   </div>
+  </section>
+ </div>
+ <footer><a href="https://github.com/LPX443/ledgerlens-chatbi/blob/main/reports/comparison.json" target="_blank" rel="noopener">Qwen3 本地评测记录 ↗</a>　LedgerLens ChatBI　/　2026 年 5–11 月合成订单　<span id="db"></span></footer>
+</main>
+<dialog><div class="head"><h2 id="dialogTitle"></h2><div class="flex"></div><button class="quiet" id="close" aria-label="关闭" data-icon="close"></button></div>
+<div id="modalContent"></div></dialog>
+</body>
+</html>
