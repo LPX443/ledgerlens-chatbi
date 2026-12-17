@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>评测报告 · LedgerLens</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="lab.css" />
+    <script defer src="evaluation.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav class="wrap">
+        <a class="brand" href="../"
+          ><span class="mark"><i></i><i></i><i></i></span>LedgerLens</a
+        >
+        <div class="flex"></div>
+        <a href="https://github.com/LPX443/ledgerlens-chatbi" target="_blank" rel="noopener"
+          >GitHub 源码 ↗</a
+        >
+      </nav>
+    </header>
+    <main class="wrap lab">
+      <div class="subnav">
+        <a href="../">模拟订单</a><a href="import.html">表格分析</a><strong>评测报告</strong>
+      </div>
+      <section class="titlebar">
+        <div>
+          <h1>中文问数评测</h1>
+          <p>同一道题分别测试规则解析和本机 Qwen3 4B 辅助解析。下方为离线实测记录。</p>
+        </div>
+        <a href="eval.json" download>下载逐题 JSON ↓</a>
+      </section>
+      <section id="scores" aria-label="选择题集"></section>
+      <section class="surface">
+        <div class="rowline">
+          <h2 id="label">正在读取记录…</h2>
+          <label><input type="checkbox" id="wrong" />只看有失败的题</label>
+        </div>
+        <p id="recheck" hidden></p>
+        <p id="explain"></p>
+        <p id="counts"></p>
+        <div id="items"></div>
+      </section>
+      <section class="surface credit">
+        <h2>怎样判定通过</h2>
+        <p>
+          有效题须成功执行，月份、指标、分组、排序、数量及四个筛选值全部匹配。超范围问题须被拒绝。模型辅助模式会先检查输入，未通过的题不调用模型。模型提案仍由程序校验。
+        </p>
+        <p>
+          留出题与回归题均为自建小样本，分数只衡量当前题集上的查询计划与拒答。数据库金额和报表另行测试。留出集唯一失分源于分词规则将“各地区”中的“各地”优先匹配，剩余的“区”触发了澄清。现已修复词组匹配顺序，复测结果另列。
+        </p>
+        <p>
+          <a href="https://github.com/LPX443/ledgerlens-chatbi/tree/26f6ebd/benchmarks">题集冻结记录</a
+          >　<a href="https://github.com/LPX443/ledgerlens-chatbi/blob/main/tools/benchmark.py"
+            >评分脚本</a
+          >　<a href="https://github.com/LPX443/ledgerlens-chatbi/actions/workflows/verify.yml"
+            >数据库集成测试</a
+          >
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

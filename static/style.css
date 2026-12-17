@@ -145,3 +145,9 @@ dialog::backdrop{background:#112e4245;backdrop-filter:blur(2px)}
 .runtime-name{color:#487069;white-space:nowrap;font-size:13px;margin:0 7px 0 auto}
 #loading{padding:60px 10px;text-align:center;color:var(--muted)}
 @media(max-width:430px){.source-link{font-size:12px}nav .quiet{padding:0 5px}.runtime-name{margin-left:0;margin-right:auto}}
+
+.subnav{display:flex;align-items:center;gap:26px;padding:17px 0 0;font-size:14px}
+.subnav a,.subnav strong{padding:0 0 7px;text-decoration:none;color:#506278;border-bottom:2px solid transparent}
+.subnav strong,.subnav a:hover{color:var(--teal);border-color:var(--teal)}
+.subnav+.top{margin-top:14px}
+@media(max-width:560px){.subnav{gap:22px;padding-top:12px;font-size:13px}.subnav a,.subnav strong{padding-bottom:4px}}

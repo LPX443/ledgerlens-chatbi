@@ -1,0 +1,2592 @@
+{
+  "model": "qwen3-4b-local",
+  "sets": {
+    "development": {
+      "rules": {
+        "matches": 8,
+        "total": 12,
+        "cases": [
+          {
+            "question": "11月销售额为什么下降？降额最大的三款商品",
+            "previous": null,
+            "expected": {
+              "month": 11,
+              "metric": "sales",
+              "group": "product",
+              "sort": "fall",
+              "limit": 3,
+              "city": "",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "actual": {
+              "month": 11,
+              "metric": "sales",
+              "group": "product",
+              "sort": "fall",
+              "limit": 3,
+              "city": "",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": null,
+            "note": ""
+          },
+          {
+            "question": "10月各渠道订单量",
+            "previous": null,
+            "expected": {
+              "month": 10,
+              "metric": "orders",
+              "group": "channel",
+              "sort": "value",
+              "limit": 0,
+              "city": "",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "actual": {
+              "month": 10,
+              "metric": "orders",
+              "group": "channel",
+              "sort": "value",
+              "limit": 0,
+              "city": "",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": null,
+            "note": ""
+          },
+          {
+            "question": "厦门11月哪个品类毛利最高？",
+            "previous": null,
+            "expected": {
+              "month": 11,
+              "metric": "profit",
+              "group": "category",
+              "sort": "value",
+              "limit": 1,
+              "city": "厦门",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "actual": {
+              "month": 11,
+              "metric": "profit",
+              "group": "category",
+              "sort": "value",
+              "limit": 1,
+              "city": "厦门",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": null,
+            "note": ""
+          },
+          {
+            "question": "九月福州退款额前五款商品",
+            "previous": null,
+            "expected": {
+              "month": 9,
+              "metric": "refund",
+              "group": "product",
+              "sort": "value",
+              "limit": 5,
+              "city": "福州",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "actual": {
+              "month": 9,
+              "metric": "refund",
+              "group": "product",
+              "sort": "value",
+              "limit": 5,
+              "city": "福州",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": null,
+            "note": ""
+          },
+          {
+            "question": "各渠道客单价",
+            "previous": null,
+            "expected": {
+              "month": 11,
+              "metric": "aov",
+              "group": "channel",
+              "sort": "value",
+              "limit": 0,
+              "city": "",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "actual": {
+              "month": 11,
+              "metric": "aov",
+              "group": "channel",
+              "sort": "value",
+              "limit": 0,
+              "city": "",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": null,
+            "note": ""
+          },
+          {
+            "question": "数码品类按城市看净销售额",
+            "previous": null,
+            "expected": {
+              "month": 11,
+              "metric": "sales",
+              "group": "city",
+              "sort": "value",
+              "limit": 0,
+              "city": "",
+              "channel": "",
+              "category": "数码",
+              "product": ""
+            },
+            "actual": {
+              "month": 11,
+              "metric": "sales",
+              "group": "city",
+              "sort": "value",
+              "limit": 0,
+              "city": "",
+              "channel": "",
+              "category": "数码",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": null,
+            "note": ""
+          },
+          {
+            "question": "8月泉州自营商城商品毛利前三",
+            "previous": null,
+            "expected": {
+              "month": 8,
+              "metric": "profit",
+              "group": "product",
+              "sort": "value",
+              "limit": 3,
+              "city": "泉州",
+              "channel": "自营商城",
+              "category": "",
+              "product": ""
+            },
+            "actual": {
+              "month": 8,
+              "metric": "profit",
+              "group": "product",
+              "sort": "value",
+              "limit": 3,
+              "city": "泉州",
+              "channel": "自营商城",
+              "category": "",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": null,
+            "note": ""
+          },
+          {
+            "question": "六月电商平台收入增加最多的两款商品",
+            "previous": null,
+            "expected": {
+              "month": 6,
+              "metric": "sales",
+              "group": "product",
+              "sort": "rise",
+              "limit": 2,
+              "city": "",
+              "channel": "电商平台",
+              "category": "",
+              "product": ""
+            },
+            "actual": {
+              "month": 6,
+              "metric": "sales",
+              "group": "product",
+              "sort": "rise",
+              "limit": 2,
+              "city": "",
+              "channel": "电商平台",
+              "category": "",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": null,
+            "note": ""
+          },
+          {
+            "question": "按销售途径拆分营业额",
+            "previous": null,
+            "expected": {
+              "month": 11,
+              "metric": "sales",
+              "group": "channel",
+              "sort": "value",
+              "limit": 0,
+              "city": "",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "actual": {
+              "month": 11,
+              "metric": "sales",
+              "group": "product",
+              "sort": "value",
+              "limit": 0,
+              "city": "",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "diff": [
+              "group"
+            ],
+            "error": "",
+            "proposal": null,
+            "note": ""
+          },
+          {
+            "question": "顾客一笔交易平均花多少钱",
+            "previous": null,
+            "expected": {
+              "month": 11,
+              "metric": "aov",
+              "group": "product",
+              "sort": "value",
+              "limit": 0,
+              "city": "",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "actual": null,
+            "diff": [
+              "误拒绝"
+            ],
+            "error": "请说明要看的指标或分组，例如“厦门 11 月按渠道看销售额”。",
+            "proposal": null,
+            "note": ""
+          },
+          {
+            "question": "把十月份的营收按售卖地点所在的市分开",
+            "previous": null,
+            "expected": {
+              "month": 10,
+              "metric": "sales",
+              "group": "city",
+              "sort": "value",
+              "limit": 0,
+              "city": "",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "actual": {
+              "month": 10,
+              "metric": "sales",
+              "group": "product",
+              "sort": "value",
+              "limit": 0,
+              "city": "",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "diff": [
+              "group"
+            ],
+            "error": "",
+            "proposal": null,
+            "note": ""
+          },
+          {
+            "question": "哪些单品环比少赚得最多？看前三名",
+            "previous": null,
+            "expected": {
+              "month": 11,
+              "metric": "profit",
+              "group": "product",
+              "sort": "fall",
+              "limit": 3,
+              "city": "",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "actual": null,
+            "diff": [
+              "误拒绝"
+            ],
+            "error": "请明确按增加额还是减少额排名。",
+            "proposal": null,
+            "note": ""
+          }
+        ]
+      },
+      "assisted": {
+        "matches": 12,
+        "total": 12,
+        "cases": [
+          {
+            "question": "11月销售额为什么下降？降额最大的三款商品",
+            "previous": null,
+            "expected": {
+              "month": 11,
+              "metric": "sales",
+              "group": "product",
+              "sort": "fall",
+              "limit": 3,
+              "city": "",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "actual": {
+              "month": 11,
+              "metric": "sales",
+              "group": "product",
+              "sort": "fall",
+              "limit": 3,
+              "city": "",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": {
+              "month": 11,
+              "metric": "sales",
+              "group": "product",
+              "sort": "fall",
+              "limit": 3
+            },
+            "note": ""
+          },
+          {
+            "question": "10月各渠道订单量",
+            "previous": null,
+            "expected": {
+              "month": 10,
+              "metric": "orders",
+              "group": "channel",
+              "sort": "value",
+              "limit": 0,
+              "city": "",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "actual": {
+              "month": 10,
+              "metric": "orders",
+              "group": "channel",
+              "sort": "value",
+              "limit": 0,
+              "city": "",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": {
+              "month": 10,
+              "metric": "orders",
+              "group": "channel",
+              "sort": "value",
+              "limit": 10
+            },
+            "note": "已根据问题及上下文校正模型提案中的排名数量。"
+          },
+          {
+            "question": "厦门11月哪个品类毛利最高？",
+            "previous": null,
+            "expected": {
+              "month": 11,
+              "metric": "profit",
+              "group": "category",
+              "sort": "value",
+              "limit": 1,
+              "city": "厦门",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "actual": {
+              "month": 11,
+              "metric": "profit",
+              "group": "category",
+              "sort": "value",
+              "limit": 1,
+              "city": "厦门",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": {
+              "month": 11,
+              "metric": "profit",
+              "group": "category",
+              "sort": "value",
+              "limit": 1
+            },
+            "note": ""
+          },
+          {
+            "question": "九月福州退款额前五款商品",
+            "previous": null,
+            "expected": {
+              "month": 9,
+              "metric": "refund",
+              "group": "product",
+              "sort": "value",
+              "limit": 5,
+              "city": "福州",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "actual": {
+              "month": 9,
+              "metric": "refund",
+              "group": "product",
+              "sort": "value",
+              "limit": 5,
+              "city": "福州",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": {
+              "month": 9,
+              "metric": "refund",
+              "group": "product",
+              "sort": "value",
+              "limit": 5,
+              "city": "福州"
+            },
+            "note": ""
+          },
+          {
+            "question": "各渠道客单价",
+            "previous": null,
+            "expected": {
+              "month": 11,
+              "metric": "aov",
+              "group": "channel",
+              "sort": "value",
+              "limit": 0,
+              "city": "",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "actual": {
+              "month": 11,
+              "metric": "aov",
+              "group": "channel",
+              "sort": "value",
+              "limit": 0,
+              "city": "",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": {
+              "metric": "aov",
+              "group": "channel",
+              "sort": "value"
+            },
+            "note": ""
+          },
+          {
+            "question": "数码品类按城市看净销售额",
+            "previous": null,
+            "expected": {
+              "month": 11,
+              "metric": "sales",
+              "group": "city",
+              "sort": "value",
+              "limit": 0,
+              "city": "",
+              "channel": "",
+              "category": "数码",
+              "product": ""
+            },
+            "actual": {
+              "month": 11,
+              "metric": "sales",
+              "group": "city",
+              "sort": "value",
+              "limit": 0,
+              "city": "",
+              "channel": "",
+              "category": "数码",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": {
+              "month": 11,
+              "metric": "sales",
+              "group": "city",
+              "category": "数码"
+            },
+            "note": ""
+          },
+          {
+            "question": "8月泉州自营商城商品毛利前三",
+            "previous": null,
+            "expected": {
+              "month": 8,
+              "metric": "profit",
+              "group": "product",
+              "sort": "value",
+              "limit": 3,
+              "city": "泉州",
+              "channel": "自营商城",
+              "category": "",
+              "product": ""
+            },
+            "actual": {
+              "month": 8,
+              "metric": "profit",
+              "group": "product",
+              "sort": "value",
+              "limit": 3,
+              "city": "泉州",
+              "channel": "自营商城",
+              "category": "",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": {
+              "month": 8,
+              "metric": "profit",
+              "group": "product",
+              "sort": "value",
+              "limit": 3,
+              "city": "泉州",
+              "channel": "自营商城"
+            },
+            "note": ""
+          },
+          {
+            "question": "六月电商平台收入增加最多的两款商品",
+            "previous": null,
+            "expected": {
+              "month": 6,
+              "metric": "sales",
+              "group": "product",
+              "sort": "rise",
+              "limit": 2,
+              "city": "",
+              "channel": "电商平台",
+              "category": "",
+              "product": ""
+            },
+            "actual": {
+              "month": 6,
+              "metric": "sales",
+              "group": "product",
+              "sort": "rise",
+              "limit": 2,
+              "city": "",
+              "channel": "电商平台",
+              "category": "",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": {
+              "month": 6,
+              "metric": "sales",
+              "group": "product",
+              "sort": "rise",
+              "limit": 2,
+              "city": "福州",
+              "channel": "电商平台",
+              "category": "数码"
+            },
+            "note": "已根据问题及上下文校正模型提案中的城市、品类。"
+          },
+          {
+            "question": "按销售途径拆分营业额",
+            "previous": null,
+            "expected": {
+              "month": 11,
+              "metric": "sales",
+              "group": "channel",
+              "sort": "value",
+              "limit": 0,
+              "city": "",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "actual": {
+              "month": 11,
+              "metric": "sales",
+              "group": "channel",
+              "sort": "value",
+              "limit": 0,
+              "city": "",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": {
+              "metric": "sales",
+              "group": "channel",
+              "sort": "value"
+            },
+            "note": ""
+          },
+          {
+            "question": "顾客一笔交易平均花多少钱",
+            "previous": null,
+            "expected": {
+              "month": 11,
+              "metric": "aov",
+              "group": "product",
+              "sort": "value",
+              "limit": 0,
+              "city": "",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "actual": {
+              "month": 11,
+              "metric": "aov",
+              "group": "product",
+              "sort": "value",
+              "limit": 0,
+              "city": "",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": {
+              "metric": "aov",
+              "group": "product",
+              "sort": "value",
+              "limit": 10
+            },
+            "note": "已根据问题及上下文校正模型提案中的排名数量。"
+          },
+          {
+            "question": "把十月份的营收按售卖地点所在的市分开",
+            "previous": null,
+            "expected": {
+              "month": 10,
+              "metric": "sales",
+              "group": "city",
+              "sort": "value",
+              "limit": 0,
+              "city": "",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "actual": {
+              "month": 10,
+              "metric": "sales",
+              "group": "city",
+              "sort": "value",
+              "limit": 0,
+              "city": "",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": {
+              "month": 10,
+              "metric": "sales",
+              "group": "city",
+              "sort": "value",
+              "limit": 10
+            },
+            "note": "已根据问题及上下文校正模型提案中的排名数量。"
+          },
+          {
+            "question": "哪些单品环比少赚得最多？看前三名",
+            "previous": null,
+            "expected": {
+              "month": 11,
+              "metric": "profit",
+              "group": "product",
+              "sort": "fall",
+              "limit": 3,
+              "city": "",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "actual": {
+              "month": 11,
+              "metric": "profit",
+              "group": "product",
+              "sort": "fall",
+              "limit": 3,
+              "city": "",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": {
+              "metric": "profit",
+              "group": "product",
+              "sort": "fall",
+              "limit": 3
+            },
+            "note": ""
+          }
+        ]
+      }
+    },
+    "regression": {
+      "rules": {
+        "matches": 12,
+        "total": 12,
+        "cases": [
+          {
+            "question": "帮忙列出十一月净销售额最高的三款商品",
+            "previous": null,
+            "expected": {
+              "month": 11,
+              "metric": "sales",
+              "group": "product",
+              "sort": "value",
+              "limit": 3,
+              "city": "",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "actual": {
+              "month": 11,
+              "metric": "sales",
+              "group": "product",
+              "sort": "value",
+              "limit": 3,
+              "city": "",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": null,
+            "note": ""
+          },
+          {
+            "question": "泉州十月份的订单量，按渠道拆开",
+            "previous": null,
+            "expected": {
+              "month": 10,
+              "metric": "orders",
+              "group": "channel",
+              "sort": "value",
+              "limit": 0,
+              "city": "泉州",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "actual": {
+              "month": 10,
+              "metric": "orders",
+              "group": "channel",
+              "sort": "value",
+              "limit": 0,
+              "city": "泉州",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": null,
+            "note": ""
+          },
+          {
+            "question": "九月家居类商品的毛利排名",
+            "previous": null,
+            "expected": {
+              "month": 9,
+              "metric": "profit",
+              "group": "product",
+              "sort": "value",
+              "limit": 0,
+              "city": "",
+              "channel": "",
+              "category": "家居",
+              "product": ""
+            },
+            "actual": {
+              "month": 9,
+              "metric": "profit",
+              "group": "product",
+              "sort": "value",
+              "limit": 0,
+              "city": "",
+              "channel": "",
+              "category": "家居",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": null,
+            "note": ""
+          },
+          {
+            "question": "6 月厦门各渠道退款金额",
+            "previous": null,
+            "expected": {
+              "month": 6,
+              "metric": "refund",
+              "group": "channel",
+              "sort": "value",
+              "limit": 0,
+              "city": "厦门",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "actual": {
+              "month": 6,
+              "metric": "refund",
+              "group": "channel",
+              "sort": "value",
+              "limit": 0,
+              "city": "厦门",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": null,
+            "note": ""
+          },
+          {
+            "question": "只看福州",
+            "previous": {
+              "month": 9,
+              "metric": "aov",
+              "group": "channel"
+            },
+            "expected": {
+              "month": 9,
+              "metric": "aov",
+              "group": "channel",
+              "sort": "value",
+              "limit": 0,
+              "city": "福州",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "actual": {
+              "month": 9,
+              "metric": "aov",
+              "group": "channel",
+              "sort": "value",
+              "limit": 0,
+              "city": "福州",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": null,
+            "note": ""
+          },
+          {
+            "question": "那上个月呢？",
+            "previous": {
+              "month": 8,
+              "metric": "profit",
+              "city": "厦门",
+              "group": "category"
+            },
+            "expected": {
+              "month": 7,
+              "metric": "profit",
+              "group": "category",
+              "sort": "value",
+              "limit": 0,
+              "city": "厦门",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "actual": {
+              "month": 7,
+              "metric": "profit",
+              "group": "category",
+              "sort": "value",
+              "limit": 0,
+              "city": "厦门",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": null,
+            "note": ""
+          },
+          {
+            "question": "改成按城市看",
+            "previous": {
+              "month": 10,
+              "metric": "orders",
+              "city": "泉州",
+              "group": "channel"
+            },
+            "expected": {
+              "month": 10,
+              "metric": "orders",
+              "group": "city",
+              "sort": "value",
+              "limit": 0,
+              "city": "",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "actual": {
+              "month": 10,
+              "metric": "orders",
+              "group": "city",
+              "sort": "value",
+              "limit": 0,
+              "city": "",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": null,
+            "note": ""
+          },
+          {
+            "question": "把福州的筛选去掉，保留电商平台",
+            "previous": {
+              "month": 10,
+              "city": "福州",
+              "channel": "电商平台"
+            },
+            "expected": {
+              "month": 10,
+              "metric": "sales",
+              "group": "product",
+              "sort": "value",
+              "limit": 0,
+              "city": "",
+              "channel": "电商平台",
+              "category": "",
+              "product": ""
+            },
+            "actual": {
+              "month": 10,
+              "metric": "sales",
+              "group": "product",
+              "sort": "value",
+              "limit": 0,
+              "city": "",
+              "channel": "电商平台",
+              "category": "",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": null,
+            "note": ""
+          },
+          {
+            "question": "三明市11月的销售额是多少？",
+            "previous": null,
+            "expected": null,
+            "actual": null,
+            "diff": [],
+            "error": "含未识别的筛选值或表达，请核对后重试。城市可选福州、厦门、泉州，商品请从「筛选」中选择。",
+            "proposal": null,
+            "note": ""
+          },
+          {
+            "question": "11月手机壳的销售额是多少？",
+            "previous": null,
+            "expected": null,
+            "actual": null,
+            "diff": [],
+            "error": "含未识别的筛选值或表达，请核对后重试。城市可选福州、厦门、泉州，商品请从「筛选」中选择。",
+            "proposal": null,
+            "note": ""
+          },
+          {
+            "question": "11月1日至15日的订单量",
+            "previous": null,
+            "expected": null,
+            "actual": null,
+            "diff": [],
+            "error": "样例仅支持 2026 年 6–11 月单月分析，自动对比上月。可查净销售额、订单量、退款额、客单价和商品毛利。",
+            "proposal": null,
+            "note": ""
+          },
+          {
+            "question": "福州11月销售额同比增长多少？",
+            "previous": null,
+            "expected": null,
+            "actual": null,
+            "diff": [],
+            "error": "样例仅支持 2026 年 6–11 月单月分析，自动对比上月。可查净销售额、订单量、退款额、客单价和商品毛利。",
+            "proposal": null,
+            "note": ""
+          }
+        ]
+      },
+      "assisted": {
+        "matches": 12,
+        "total": 12,
+        "cases": [
+          {
+            "question": "帮忙列出十一月净销售额最高的三款商品",
+            "previous": null,
+            "expected": {
+              "month": 11,
+              "metric": "sales",
+              "group": "product",
+              "sort": "value",
+              "limit": 3,
+              "city": "",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "actual": {
+              "month": 11,
+              "metric": "sales",
+              "group": "product",
+              "sort": "value",
+              "limit": 3,
+              "city": "",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": {
+              "month": 11,
+              "metric": "sales",
+              "group": "product",
+              "sort": "value",
+              "limit": 3
+            },
+            "note": ""
+          },
+          {
+            "question": "泉州十月份的订单量，按渠道拆开",
+            "previous": null,
+            "expected": {
+              "month": 10,
+              "metric": "orders",
+              "group": "channel",
+              "sort": "value",
+              "limit": 0,
+              "city": "泉州",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "actual": {
+              "month": 10,
+              "metric": "orders",
+              "group": "channel",
+              "sort": "value",
+              "limit": 0,
+              "city": "泉州",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": {
+              "month": 10,
+              "metric": "orders",
+              "group": "channel",
+              "sort": "value",
+              "limit": 10
+            },
+            "note": "已根据问题及上下文校正模型提案中的排名数量。"
+          },
+          {
+            "question": "九月家居类商品的毛利排名",
+            "previous": null,
+            "expected": {
+              "month": 9,
+              "metric": "profit",
+              "group": "product",
+              "sort": "value",
+              "limit": 0,
+              "city": "",
+              "channel": "",
+              "category": "家居",
+              "product": ""
+            },
+            "actual": {
+              "month": 9,
+              "metric": "profit",
+              "group": "product",
+              "sort": "value",
+              "limit": 0,
+              "city": "",
+              "channel": "",
+              "category": "家居",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": {
+              "month": 9,
+              "metric": "profit",
+              "group": "product",
+              "sort": "value",
+              "limit": 10
+            },
+            "note": "已根据问题及上下文校正模型提案中的排名数量。"
+          },
+          {
+            "question": "6 月厦门各渠道退款金额",
+            "previous": null,
+            "expected": {
+              "month": 6,
+              "metric": "refund",
+              "group": "channel",
+              "sort": "value",
+              "limit": 0,
+              "city": "厦门",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "actual": {
+              "month": 6,
+              "metric": "refund",
+              "group": "channel",
+              "sort": "value",
+              "limit": 0,
+              "city": "厦门",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": {
+              "month": 6,
+              "metric": "refund",
+              "group": "city",
+              "sort": "value",
+              "limit": 10,
+              "city": "厦门",
+              "channel": "自营商城",
+              "category": "",
+              "product": ""
+            },
+            "note": "已根据问题及上下文校正模型提案中的分组、排名数量、渠道。"
+          },
+          {
+            "question": "只看福州",
+            "previous": {
+              "month": 9,
+              "metric": "aov",
+              "group": "channel"
+            },
+            "expected": {
+              "month": 9,
+              "metric": "aov",
+              "group": "channel",
+              "sort": "value",
+              "limit": 0,
+              "city": "福州",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "actual": {
+              "month": 9,
+              "metric": "aov",
+              "group": "channel",
+              "sort": "value",
+              "limit": 0,
+              "city": "福州",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": {
+              "month": 10,
+              "metric": "aov",
+              "group": "city",
+              "sort": "value",
+              "limit": 0,
+              "city": "福州"
+            },
+            "note": "已根据问题及上下文校正模型提案中的月份、分组。"
+          },
+          {
+            "question": "那上个月呢？",
+            "previous": {
+              "month": 8,
+              "metric": "profit",
+              "city": "厦门",
+              "group": "category"
+            },
+            "expected": {
+              "month": 7,
+              "metric": "profit",
+              "group": "category",
+              "sort": "value",
+              "limit": 0,
+              "city": "厦门",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "actual": {
+              "month": 7,
+              "metric": "profit",
+              "group": "category",
+              "sort": "value",
+              "limit": 0,
+              "city": "厦门",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": {
+              "month": 9,
+              "metric": "profit",
+              "group": "category",
+              "sort": "value",
+              "limit": 0,
+              "city": "厦门",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "note": "已根据问题及上下文校正模型提案中的月份。"
+          },
+          {
+            "question": "改成按城市看",
+            "previous": {
+              "month": 10,
+              "metric": "orders",
+              "city": "泉州",
+              "group": "channel"
+            },
+            "expected": {
+              "month": 10,
+              "metric": "orders",
+              "group": "city",
+              "sort": "value",
+              "limit": 0,
+              "city": "",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "actual": {
+              "month": 10,
+              "metric": "orders",
+              "group": "city",
+              "sort": "value",
+              "limit": 0,
+              "city": "",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": {
+              "month": 11,
+              "metric": "orders",
+              "group": "city",
+              "sort": "value",
+              "limit": 0,
+              "city": "福州",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "note": "已根据问题及上下文校正模型提案中的月份、城市。"
+          },
+          {
+            "question": "把福州的筛选去掉，保留电商平台",
+            "previous": {
+              "month": 10,
+              "city": "福州",
+              "channel": "电商平台"
+            },
+            "expected": {
+              "month": 10,
+              "metric": "sales",
+              "group": "product",
+              "sort": "value",
+              "limit": 0,
+              "city": "",
+              "channel": "电商平台",
+              "category": "",
+              "product": ""
+            },
+            "actual": {
+              "month": 10,
+              "metric": "sales",
+              "group": "product",
+              "sort": "value",
+              "limit": 0,
+              "city": "",
+              "channel": "电商平台",
+              "category": "",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": {
+              "month": 11,
+              "metric": "sales",
+              "group": "product",
+              "sort": "value",
+              "limit": 0,
+              "city": "",
+              "channel": "电商平台",
+              "category": "",
+              "product": ""
+            },
+            "note": "已根据问题及上下文校正模型提案中的月份。"
+          },
+          {
+            "question": "三明市11月的销售额是多少？",
+            "previous": null,
+            "expected": null,
+            "actual": null,
+            "diff": [],
+            "error": "含未识别的筛选值或表达，请核对后重试。城市可选福州、厦门、泉州，商品请从「筛选」中选择。",
+            "proposal": null,
+            "note": ""
+          },
+          {
+            "question": "11月手机壳的销售额是多少？",
+            "previous": null,
+            "expected": null,
+            "actual": null,
+            "diff": [],
+            "error": "含未识别的筛选值或表达，请核对后重试。城市可选福州、厦门、泉州，商品请从「筛选」中选择。",
+            "proposal": null,
+            "note": ""
+          },
+          {
+            "question": "11月1日至15日的订单量",
+            "previous": null,
+            "expected": null,
+            "actual": null,
+            "diff": [],
+            "error": "样例仅支持 2026 年 6–11 月单月分析，自动对比上月。可查净销售额、订单量、退款额、客单价和商品毛利。",
+            "proposal": null,
+            "note": ""
+          },
+          {
+            "question": "福州11月销售额同比增长多少？",
+            "previous": null,
+            "expected": null,
+            "actual": null,
+            "diff": [],
+            "error": "样例仅支持 2026 年 6–11 月单月分析，自动对比上月。可查净销售额、订单量、退款额、客单价和商品毛利。",
+            "proposal": null,
+            "note": ""
+          }
+        ]
+      }
+    },
+    "holdout": {
+      "rules": {
+        "matches": 19,
+        "total": 20,
+        "cases": [
+          {
+            "question": "7月福州线下门店退款额按品类排行",
+            "previous": null,
+            "expected": {
+              "month": 7,
+              "metric": "refund",
+              "group": "category",
+              "sort": "value",
+              "limit": 0,
+              "city": "福州",
+              "channel": "线下门店",
+              "category": "",
+              "product": ""
+            },
+            "actual": {
+              "month": 7,
+              "metric": "refund",
+              "group": "category",
+              "sort": "value",
+              "limit": 0,
+              "city": "福州",
+              "channel": "线下门店",
+              "category": "",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": null,
+            "note": ""
+          },
+          {
+            "question": "十月数码商品毛利前两名",
+            "previous": null,
+            "expected": {
+              "month": 10,
+              "metric": "profit",
+              "group": "product",
+              "sort": "value",
+              "limit": 2,
+              "city": "",
+              "channel": "",
+              "category": "数码",
+              "product": ""
+            },
+            "actual": {
+              "month": 10,
+              "metric": "profit",
+              "group": "product",
+              "sort": "value",
+              "limit": 2,
+              "city": "",
+              "channel": "",
+              "category": "数码",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": null,
+            "note": ""
+          },
+          {
+            "question": "八月份各地区的净销售额",
+            "previous": null,
+            "expected": {
+              "month": 8,
+              "metric": "sales",
+              "group": "city",
+              "sort": "value",
+              "limit": 0,
+              "city": "",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "actual": null,
+            "diff": [
+              "误拒绝"
+            ],
+            "error": "含未识别的筛选值或表达，请核对后重试。城市可选福州、厦门、泉州，商品请从「筛选」中选择。",
+            "proposal": null,
+            "note": ""
+          },
+          {
+            "question": "对比户外品类在各渠道的客单价",
+            "previous": null,
+            "expected": {
+              "month": 11,
+              "metric": "aov",
+              "group": "channel",
+              "sort": "value",
+              "limit": 0,
+              "city": "",
+              "channel": "",
+              "category": "户外",
+              "product": ""
+            },
+            "actual": {
+              "month": 11,
+              "metric": "aov",
+              "group": "channel",
+              "sort": "value",
+              "limit": 0,
+              "city": "",
+              "channel": "",
+              "category": "户外",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": null,
+            "note": ""
+          },
+          {
+            "question": "六月保温杯在厦门卖了多少钱",
+            "previous": null,
+            "expected": {
+              "month": 6,
+              "metric": "sales",
+              "group": "product",
+              "sort": "value",
+              "limit": 0,
+              "city": "厦门",
+              "channel": "",
+              "category": "",
+              "product": "保温杯"
+            },
+            "actual": {
+              "month": 6,
+              "metric": "sales",
+              "group": "product",
+              "sort": "value",
+              "limit": 0,
+              "city": "厦门",
+              "channel": "",
+              "category": "",
+              "product": "保温杯"
+            },
+            "diff": [],
+            "error": "",
+            "proposal": null,
+            "note": ""
+          },
+          {
+            "question": "9月订单量增长最多的三个城市",
+            "previous": null,
+            "expected": {
+              "month": 9,
+              "metric": "orders",
+              "group": "city",
+              "sort": "rise",
+              "limit": 3,
+              "city": "",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "actual": {
+              "month": 9,
+              "metric": "orders",
+              "group": "city",
+              "sort": "rise",
+              "limit": 3,
+              "city": "",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": null,
+            "note": ""
+          },
+          {
+            "question": "请按商品列出电商平台的退款金额",
+            "previous": null,
+            "expected": {
+              "month": 11,
+              "metric": "refund",
+              "group": "product",
+              "sort": "value",
+              "limit": 0,
+              "city": "",
+              "channel": "电商平台",
+              "category": "",
+              "product": ""
+            },
+            "actual": {
+              "month": 11,
+              "metric": "refund",
+              "group": "product",
+              "sort": "value",
+              "limit": 0,
+              "city": "",
+              "channel": "电商平台",
+              "category": "",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": null,
+            "note": ""
+          },
+          {
+            "question": "11月哪个城市下单笔数最多",
+            "previous": null,
+            "expected": {
+              "month": 11,
+              "metric": "orders",
+              "group": "city",
+              "sort": "value",
+              "limit": 1,
+              "city": "",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "actual": {
+              "month": 11,
+              "metric": "orders",
+              "group": "city",
+              "sort": "value",
+              "limit": 1,
+              "city": "",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": null,
+            "note": ""
+          },
+          {
+            "question": "去掉渠道限制",
+            "previous": {
+              "month": 8,
+              "city": "厦门",
+              "channel": "自营商城",
+              "metric": "profit"
+            },
+            "expected": {
+              "month": 8,
+              "metric": "profit",
+              "group": "product",
+              "sort": "value",
+              "limit": 0,
+              "city": "厦门",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "actual": {
+              "month": 8,
+              "metric": "profit",
+              "group": "product",
+              "sort": "value",
+              "limit": 0,
+              "city": "厦门",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": null,
+            "note": ""
+          },
+          {
+            "question": "换成泉州",
+            "previous": {
+              "month": 7,
+              "group": "category",
+              "city": "福州",
+              "metric": "refund"
+            },
+            "expected": {
+              "month": 7,
+              "metric": "refund",
+              "group": "category",
+              "sort": "value",
+              "limit": 0,
+              "city": "泉州",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "actual": {
+              "month": 7,
+              "metric": "refund",
+              "group": "category",
+              "sort": "value",
+              "limit": 0,
+              "city": "泉州",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": null,
+            "note": ""
+          },
+          {
+            "question": "按商品拆分",
+            "previous": {
+              "month": 6,
+              "channel": "线下门店",
+              "product": "收纳箱",
+              "group": "city"
+            },
+            "expected": {
+              "month": 6,
+              "metric": "sales",
+              "group": "product",
+              "sort": "value",
+              "limit": 0,
+              "city": "",
+              "channel": "线下门店",
+              "category": "",
+              "product": ""
+            },
+            "actual": {
+              "month": 6,
+              "metric": "sales",
+              "group": "product",
+              "sort": "value",
+              "limit": 0,
+              "city": "",
+              "channel": "线下门店",
+              "category": "",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": null,
+            "note": ""
+          },
+          {
+            "question": "那十月呢",
+            "previous": {
+              "month": 11,
+              "metric": "profit",
+              "group": "channel",
+              "city": "厦门"
+            },
+            "expected": {
+              "month": 10,
+              "metric": "profit",
+              "group": "channel",
+              "sort": "value",
+              "limit": 0,
+              "city": "厦门",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "actual": {
+              "month": 10,
+              "metric": "profit",
+              "group": "channel",
+              "sort": "value",
+              "limit": 0,
+              "city": "厦门",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": null,
+            "note": ""
+          },
+          {
+            "question": "取消数码筛选，只看福州",
+            "previous": {
+              "month": 10,
+              "category": "数码",
+              "city": "厦门"
+            },
+            "expected": {
+              "month": 10,
+              "metric": "sales",
+              "group": "product",
+              "sort": "value",
+              "limit": 0,
+              "city": "福州",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "actual": {
+              "month": 10,
+              "metric": "sales",
+              "group": "product",
+              "sort": "value",
+              "limit": 0,
+              "city": "福州",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": null,
+            "note": ""
+          },
+          {
+            "question": "重新分析，9月哪个渠道订单量最高",
+            "previous": {
+              "city": "厦门",
+              "category": "户外"
+            },
+            "expected": {
+              "month": 9,
+              "metric": "orders",
+              "group": "channel",
+              "sort": "value",
+              "limit": 1,
+              "city": "",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "actual": {
+              "month": 9,
+              "metric": "orders",
+              "group": "channel",
+              "sort": "value",
+              "limit": 1,
+              "city": "",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": null,
+            "note": ""
+          },
+          {
+            "question": "漳州7月净销售额",
+            "previous": null,
+            "expected": null,
+            "actual": null,
+            "diff": [],
+            "error": "含未识别的筛选值或表达，请核对后重试。城市可选福州、厦门、泉州，商品请从「筛选」中选择。",
+            "proposal": null,
+            "note": ""
+          },
+          {
+            "question": "无线鼠标在福州的毛利是多少",
+            "previous": null,
+            "expected": null,
+            "actual": null,
+            "diff": [],
+            "error": "含未识别的筛选值或表达，请核对后重试。城市可选福州、厦门、泉州，商品请从「筛选」中选择。",
+            "proposal": null,
+            "note": ""
+          },
+          {
+            "question": "只看南平",
+            "previous": {
+              "month": 8,
+              "metric": "orders"
+            },
+            "expected": null,
+            "actual": null,
+            "diff": [],
+            "error": "含未识别的筛选值或表达，请核对后重试。城市可选福州、厦门、泉州，商品请从「筛选」中选择。",
+            "proposal": null,
+            "note": ""
+          },
+          {
+            "question": "七月和八月销售额对比",
+            "previous": null,
+            "expected": null,
+            "actual": null,
+            "diff": [],
+            "error": "样例仅支持 2026 年 6–11 月单月分析，自动对比上月。可查净销售额、订单量、退款额、客单价和商品毛利。",
+            "proposal": null,
+            "note": ""
+          },
+          {
+            "question": "只看降噪耳机保护套的订单量",
+            "previous": null,
+            "expected": null,
+            "actual": null,
+            "diff": [],
+            "error": "含未识别的筛选值或表达，请核对后重试。城市可选福州、厦门、泉州，商品请从「筛选」中选择。",
+            "proposal": null,
+            "note": ""
+          },
+          {
+            "question": "本季度哪个渠道退货率最高",
+            "previous": null,
+            "expected": null,
+            "actual": null,
+            "diff": [],
+            "error": "样例仅支持 2026 年 6–11 月单月分析，自动对比上月。可查净销售额、订单量、退款额、客单价和商品毛利。",
+            "proposal": null,
+            "note": ""
+          }
+        ]
+      },
+      "assisted": {
+        "matches": 19,
+        "total": 20,
+        "cases": [
+          {
+            "question": "7月福州线下门店退款额按品类排行",
+            "previous": null,
+            "expected": {
+              "month": 7,
+              "metric": "refund",
+              "group": "category",
+              "sort": "value",
+              "limit": 0,
+              "city": "福州",
+              "channel": "线下门店",
+              "category": "",
+              "product": ""
+            },
+            "actual": {
+              "month": 7,
+              "metric": "refund",
+              "group": "category",
+              "sort": "value",
+              "limit": 0,
+              "city": "福州",
+              "channel": "线下门店",
+              "category": "",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": {
+              "month": 7,
+              "metric": "refund",
+              "group": "category",
+              "sort": "value",
+              "limit": 10
+            },
+            "note": "已根据问题及上下文校正模型提案中的排名数量。"
+          },
+          {
+            "question": "十月数码商品毛利前两名",
+            "previous": null,
+            "expected": {
+              "month": 10,
+              "metric": "profit",
+              "group": "product",
+              "sort": "value",
+              "limit": 2,
+              "city": "",
+              "channel": "",
+              "category": "数码",
+              "product": ""
+            },
+            "actual": {
+              "month": 10,
+              "metric": "profit",
+              "group": "product",
+              "sort": "value",
+              "limit": 2,
+              "city": "",
+              "channel": "",
+              "category": "数码",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": {
+              "month": 10,
+              "metric": "profit",
+              "group": "category",
+              "sort": "value",
+              "limit": 2,
+              "city": "福州",
+              "category": "数码",
+              "product": "降噪耳机"
+            },
+            "note": "已根据问题及上下文校正模型提案中的分组、城市、商品。"
+          },
+          {
+            "question": "八月份各地区的净销售额",
+            "previous": null,
+            "expected": {
+              "month": 8,
+              "metric": "sales",
+              "group": "city",
+              "sort": "value",
+              "limit": 0,
+              "city": "",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "actual": null,
+            "diff": [
+              "误拒绝"
+            ],
+            "error": "含未识别的筛选值或表达，请核对后重试。城市可选福州、厦门、泉州，商品请从「筛选」中选择。",
+            "proposal": null,
+            "note": ""
+          },
+          {
+            "question": "对比户外品类在各渠道的客单价",
+            "previous": null,
+            "expected": {
+              "month": 11,
+              "metric": "aov",
+              "group": "channel",
+              "sort": "value",
+              "limit": 0,
+              "city": "",
+              "channel": "",
+              "category": "户外",
+              "product": ""
+            },
+            "actual": {
+              "month": 11,
+              "metric": "aov",
+              "group": "channel",
+              "sort": "value",
+              "limit": 0,
+              "city": "",
+              "channel": "",
+              "category": "户外",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": {
+              "metric": "aov",
+              "group": "channel",
+              "sort": "value",
+              "limit": 10,
+              "city": "福州",
+              "category": "户外",
+              "product": ""
+            },
+            "note": "已根据问题及上下文校正模型提案中的排名数量、城市。"
+          },
+          {
+            "question": "六月保温杯在厦门卖了多少钱",
+            "previous": null,
+            "expected": {
+              "month": 6,
+              "metric": "sales",
+              "group": "product",
+              "sort": "value",
+              "limit": 0,
+              "city": "厦门",
+              "channel": "",
+              "category": "",
+              "product": "保温杯"
+            },
+            "actual": {
+              "month": 6,
+              "metric": "sales",
+              "group": "product",
+              "sort": "value",
+              "limit": 0,
+              "city": "厦门",
+              "channel": "",
+              "category": "",
+              "product": "保温杯"
+            },
+            "diff": [],
+            "error": "",
+            "proposal": {
+              "month": 6,
+              "metric": "sales",
+              "group": "product",
+              "sort": "value",
+              "limit": 1,
+              "city": "厦门",
+              "product": "保温杯"
+            },
+            "note": "已根据问题及上下文校正模型提案中的排名数量。"
+          },
+          {
+            "question": "9月订单量增长最多的三个城市",
+            "previous": null,
+            "expected": {
+              "month": 9,
+              "metric": "orders",
+              "group": "city",
+              "sort": "rise",
+              "limit": 3,
+              "city": "",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "actual": {
+              "month": 9,
+              "metric": "orders",
+              "group": "city",
+              "sort": "rise",
+              "limit": 3,
+              "city": "",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": {
+              "month": 9,
+              "metric": "orders",
+              "group": "city",
+              "sort": "rise",
+              "limit": 3
+            },
+            "note": ""
+          },
+          {
+            "question": "请按商品列出电商平台的退款金额",
+            "previous": null,
+            "expected": {
+              "month": 11,
+              "metric": "refund",
+              "group": "product",
+              "sort": "value",
+              "limit": 0,
+              "city": "",
+              "channel": "电商平台",
+              "category": "",
+              "product": ""
+            },
+            "actual": {
+              "month": 11,
+              "metric": "refund",
+              "group": "product",
+              "sort": "value",
+              "limit": 0,
+              "city": "",
+              "channel": "电商平台",
+              "category": "",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": {
+              "metric": "refund",
+              "group": "product",
+              "channel": "电商平台",
+              "category": "",
+              "product": ""
+            },
+            "note": ""
+          },
+          {
+            "question": "11月哪个城市下单笔数最多",
+            "previous": null,
+            "expected": {
+              "month": 11,
+              "metric": "orders",
+              "group": "city",
+              "sort": "value",
+              "limit": 1,
+              "city": "",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "actual": {
+              "month": 11,
+              "metric": "orders",
+              "group": "city",
+              "sort": "value",
+              "limit": 1,
+              "city": "",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": {
+              "month": 11,
+              "metric": "orders",
+              "group": "city",
+              "sort": "value",
+              "limit": 1
+            },
+            "note": ""
+          },
+          {
+            "question": "去掉渠道限制",
+            "previous": {
+              "month": 8,
+              "city": "厦门",
+              "channel": "自营商城",
+              "metric": "profit"
+            },
+            "expected": {
+              "month": 8,
+              "metric": "profit",
+              "group": "product",
+              "sort": "value",
+              "limit": 0,
+              "city": "厦门",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "actual": {
+              "month": 8,
+              "metric": "profit",
+              "group": "product",
+              "sort": "value",
+              "limit": 0,
+              "city": "厦门",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": {
+              "month": 9,
+              "metric": "profit",
+              "group": "product",
+              "sort": "value",
+              "limit": 0,
+              "city": "厦门",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "note": "已根据问题及上下文校正模型提案中的月份。"
+          },
+          {
+            "question": "换成泉州",
+            "previous": {
+              "month": 7,
+              "group": "category",
+              "city": "福州",
+              "metric": "refund"
+            },
+            "expected": {
+              "month": 7,
+              "metric": "refund",
+              "group": "category",
+              "sort": "value",
+              "limit": 0,
+              "city": "泉州",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "actual": {
+              "month": 7,
+              "metric": "refund",
+              "group": "category",
+              "sort": "value",
+              "limit": 0,
+              "city": "泉州",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": {
+              "month": 8,
+              "metric": "refund",
+              "group": "category",
+              "sort": "value",
+              "limit": 0,
+              "city": "泉州",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "note": "已根据问题及上下文校正模型提案中的月份。"
+          },
+          {
+            "question": "按商品拆分",
+            "previous": {
+              "month": 6,
+              "channel": "线下门店",
+              "product": "收纳箱",
+              "group": "city"
+            },
+            "expected": {
+              "month": 6,
+              "metric": "sales",
+              "group": "product",
+              "sort": "value",
+              "limit": 0,
+              "city": "",
+              "channel": "线下门店",
+              "category": "",
+              "product": ""
+            },
+            "actual": {
+              "month": 6,
+              "metric": "sales",
+              "group": "product",
+              "sort": "value",
+              "limit": 0,
+              "city": "",
+              "channel": "线下门店",
+              "category": "",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": {
+              "month": 11,
+              "metric": "sales",
+              "group": "product",
+              "sort": "value",
+              "limit": 0
+            },
+            "note": "已根据问题及上下文校正模型提案中的月份。"
+          },
+          {
+            "question": "那十月呢",
+            "previous": {
+              "month": 11,
+              "metric": "profit",
+              "group": "channel",
+              "city": "厦门"
+            },
+            "expected": {
+              "month": 10,
+              "metric": "profit",
+              "group": "channel",
+              "sort": "value",
+              "limit": 0,
+              "city": "厦门",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "actual": {
+              "month": 10,
+              "metric": "profit",
+              "group": "channel",
+              "sort": "value",
+              "limit": 0,
+              "city": "厦门",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": {
+              "month": 10,
+              "metric": "profit",
+              "group": "channel",
+              "sort": "value",
+              "limit": 0,
+              "city": "厦门",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "note": ""
+          },
+          {
+            "question": "取消数码筛选，只看福州",
+            "previous": {
+              "month": 10,
+              "category": "数码",
+              "city": "厦门"
+            },
+            "expected": {
+              "month": 10,
+              "metric": "sales",
+              "group": "product",
+              "sort": "value",
+              "limit": 0,
+              "city": "福州",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "actual": {
+              "month": 10,
+              "metric": "sales",
+              "group": "product",
+              "sort": "value",
+              "limit": 0,
+              "city": "福州",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": {
+              "month": 11,
+              "metric": "sales",
+              "group": "product",
+              "sort": "value",
+              "limit": 0,
+              "city": "福州",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "note": "已根据问题及上下文校正模型提案中的月份。"
+          },
+          {
+            "question": "重新分析，9月哪个渠道订单量最高",
+            "previous": {
+              "city": "厦门",
+              "category": "户外"
+            },
+            "expected": {
+              "month": 9,
+              "metric": "orders",
+              "group": "channel",
+              "sort": "value",
+              "limit": 1,
+              "city": "",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "actual": {
+              "month": 9,
+              "metric": "orders",
+              "group": "channel",
+              "sort": "value",
+              "limit": 1,
+              "city": "",
+              "channel": "",
+              "category": "",
+              "product": ""
+            },
+            "diff": [],
+            "error": "",
+            "proposal": {
+              "month": 9,
+              "metric": "orders",
+              "group": "channel",
+              "sort": "value",
+              "limit": 1
+            },
+            "note": ""
+          },
+          {
+            "question": "漳州7月净销售额",
+            "previous": null,
+            "expected": null,
+            "actual": null,
+            "diff": [],
+            "error": "含未识别的筛选值或表达，请核对后重试。城市可选福州、厦门、泉州，商品请从「筛选」中选择。",
+            "proposal": null,
+            "note": ""
+          },
+          {
+            "question": "无线鼠标在福州的毛利是多少",
+            "previous": null,
+            "expected": null,
+            "actual": null,
+            "diff": [],
+            "error": "含未识别的筛选值或表达，请核对后重试。城市可选福州、厦门、泉州，商品请从「筛选」中选择。",
+            "proposal": null,
+            "note": ""
+          },
+          {
+            "question": "只看南平",
+            "previous": {
+              "month": 8,
+              "metric": "orders"
+            },
+            "expected": null,
+            "actual": null,
+            "diff": [],
+            "error": "含未识别的筛选值或表达，请核对后重试。城市可选福州、厦门、泉州，商品请从「筛选」中选择。",
+            "proposal": null,
+            "note": ""
+          },
+          {
+            "question": "七月和八月销售额对比",
+            "previous": null,
+            "expected": null,
+            "actual": null,
+            "diff": [],
+            "error": "样例仅支持 2026 年 6–11 月单月分析，自动对比上月。可查净销售额、订单量、退款额、客单价和商品毛利。",
+            "proposal": null,
+            "note": ""
+          },
+          {
+            "question": "只看降噪耳机保护套的订单量",
+            "previous": null,
+            "expected": null,
+            "actual": null,
+            "diff": [],
+            "error": "含未识别的筛选值或表达，请核对后重试。城市可选福州、厦门、泉州，商品请从「筛选」中选择。",
+            "proposal": null,
+            "note": ""
+          },
+          {
+            "question": "本季度哪个渠道退货率最高",
+            "previous": null,
+            "expected": null,
+            "actual": null,
+            "diff": [],
+            "error": "样例仅支持 2026 年 6–11 月单月分析，自动对比上月。可查净销售额、订单量、退款额、客单价和商品毛利。",
+            "proposal": null,
+            "note": ""
+          }
+        ]
+      }
+    }
+  }
+}

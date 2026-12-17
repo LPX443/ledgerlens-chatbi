@@ -70,9 +70,10 @@ function pct(v) {
  return (v>0?"+":"")+(100*v).toFixed(1)+"%";
 }
 function direction(v){return v<0?"down":v>0?"up":""}
-function reportError(e){
+function reportError(e,query=false){
+ if(query){$("result").hidden=true;$("scope").hidden=true;$("export").hidden=true}
  $("error").hidden=false;
- $("error").textContent=e.message+(result?" 下方保留上次结果。":"");
+ $("error").textContent=e.message+(query&&result?" 本次未执行。可继续追问上次成功的查询，或从查询记录恢复。":"");
 }
 async function request(path,body,download=false){
  if(window.ledgerDemo) return window.ledgerDemo(path,body);
@@ -106,7 +107,7 @@ async function load(path,body,label,remember=true){
    $("group").value=result.plan.group;
    $("sort").value=result.plan.sort;
   }
-  reportError(e);
+  reportError(e,true);
  }finally{locked(false)}
 }
 function change(mods,label){
@@ -204,7 +205,7 @@ $("history").onclick=()=>{
 };
 function render(){
  const p=result.plan;
- $("result").hidden=false;
+ $("result").hidden=false; $("export").hidden=false;
  $("period").replaceChildren(icon("calendar"),"2026 年 "+p.month+" 月 ⌄");
  $("db").textContent=result.engine+" · "+result.count+" 行聚合结果";
  $("group").value=p.group;
