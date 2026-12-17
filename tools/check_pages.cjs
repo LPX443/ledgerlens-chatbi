@@ -5,7 +5,8 @@ const ExcelJS = require("exceljs");
 const snapshot = require("../static/recheck.json");
 async function main() {
   const browser = await chromium.launch({
-    channel: process.env.BROWSER_CHANNEL || "chrome",
+    channel:
+      process.env.BROWSER_CHANNEL === "bundled" ? undefined : process.env.BROWSER_CHANNEL || "chrome",
     headless: true,
   });
   try {
@@ -52,7 +53,17 @@ async function main() {
     await page.selectOption("#choice", "2011-10");
     assert.match(await page.textContent("#stats"), /1,070,704.67/);
     await page.setViewportSize({ width: 375, height: 825 });
-    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 375);
+    await page
+      .waitForFunction(() => document.documentElement.scrollWidth === 375, undefined, { timeout: 3000 })
+      .catch(async () => {
+        const overflow = await page.evaluate(() =>
+          [...document.querySelectorAll("body *")]
+            .filter((n) => n.getBoundingClientRect().right > 376)
+            .map((n) => [n.tagName, n.id, n.getBoundingClientRect().right])
+            .slice(0, 6),
+        );
+        throw Error("Mobile layout overflow " + JSON.stringify(overflow));
+      });
     const requests = [];
     page.on("request", (r) => {
       if (/^https?:/.test(r.url())) requests.push(r.url());
@@ -102,6 +113,13 @@ async function main() {
   }
 }
 main().catch((e) => {
+  if (process.env.GITHUB_ACTIONS) {
+    const detail = String(e.stack || e)
+      .replace(/%/g, "%25")
+      .replace(/[\r\n]+/g, " ")
+      .slice(0, 1400);
+    console.log("::error title=Browser check::" + detail);
+  }
   console.error(e);
   process.exitCode = 1;
 });
