@@ -1,12 +1,49 @@
-# LedgerLens · 企业智能数据分析助手（ChatBI）
+# LedgerLens 2.0 · 企业智能数据分析助手（ChatBI）
 
-[在线演示](https://lpx443.github.io/ledgerlens-chatbi/)　·　[模型与规则逐题对照](reports/comparison.json)　·　[本机运行](#本机运行)
+[在线演示](https://lpx443.github.io/ledgerlens-chatbi/)　·　[表格分析](https://lpx443.github.io/ledgerlens-chatbi/static/import.html)　·　[逐题评测](https://lpx443.github.io/ledgerlens-chatbi/static/evaluation.html)　·　[本机运行](#本机运行)
 
 用中文提问，查看月度经营变化、对应的查询语句和可下载的 Excel 明细。演示库使用确定性生成的模拟订单。默认使用 SQLite，支持本地 Qwen3 4B 和纯规则两种解析方式。
 
 在线演示用浏览器规则解析中文问题，使用 sql.js 执行 SQLite 查询，支持连续追问、筛选、数据图表和 Excel 导出。可以先问「11 月销售额下降最多的三款商品」，再追问「只看福州」。本地完整版可切换到 Qwen3 4B 辅助解析。
 
 ![经营分析工作台](reports/workbench.png)
+
+## 三个入口
+
+| 入口 | 可以直接验证的操作 | 运行方式 |
+| --- | --- | --- |
+| [模拟订单](https://lpx443.github.io/ledgerlens-chatbi/) | 问「10 月福州电商平台销售额」，再问「把福州的筛选去掉，保留电商平台」。试问「三明市的销售额」应提示核对，旧图表会收起。 | 线上由规则解析，浏览器 SQLite 执行。本机可启用 Qwen3 4B。 |
+| [表格分析](https://lpx443.github.io/ledgerlens-chatbi/static/import.html) | 点「试用公开零售数据」，在 2011 年 10 月和 11 月间切换，查看净额。也可读取自己的表格。 | 浏览器内用 ExcelJS 与 CSV 解析器读取数据，ECharts 绘图，刷新后清空。 |
+| [问数评测](https://lpx443.github.io/ledgerlens-chatbi/static/evaluation.html) | 勾选「只看有失败的题」，展开查看预期计划、模型提案、执行结果和拒答原因。 | 展示本机离线评测快照，线上不运行模型。 |
+
+```mermaid
+flowchart LR
+  A[模拟库问句] --> B[实体和上下文校验]
+  B -->|条件不清| C[请用户核对]
+  B --> D[规则或 Qwen3 提案]
+  D --> E[计划校验与参数绑定]
+  E --> F[只读 SQLite 或 MySQL]
+  F --> G[指标计算与差额拆解]
+  G --> H[图表和 Excel]
+  I[用户 XLSX 或 CSV] --> J[浏览器识别列和分组聚合]
+  J --> H
+```
+
+### 导入自己的表格
+
+第一行为唯一列名。示例可用以下三列。以 UTF-8 或 GB18030 保存 CSV，也可用 XLSX 选择工作表。
+
+```csv
+地区,商品,销售额
+福州,苹果,100
+厦门,橙子,20
+泉州,橙子,130
+福州,橙子,14
+```
+
+- 输入「帮我找出销售额最高的五个商品，分析各个地区的销售差异，并生成 Excel 报告」。橙子合计 164，福州合计 114。地区比较以筛选后的全部行为准。可在下载的「统计口径」中核对范围。
+- 单项示例有「按地区看销售额平均值」「按商品看行数」「按地区看销售额合计前 5 名」。请使用实际列名，按下拉框筛选。该入口支持限定句式和单表分析，不会把文件或问题发送给模型，也不会导入模拟数据库。
+- 仅打开可信文件。单文件 ≤ 5 MB，选中工作表最多 2 万行数据、60 列、30 万个数据单元格。公式、富文本或链接请先粘贴为值。数值列支持最多 6 位小数，空值不参与均值，超出精确范围时请分批分析。图表展示至多 10 组，表格预览至多 200 组。导出保留选择的全部分组。
 
 ## 本机运行
 
@@ -66,7 +103,37 @@ py -3.13 -m venv .venv
 
 最后一条命令会启动临时模型进程。在模型已经运行且端口为 18834 时，可先设置环境变量 BI_MODEL_PORT 为 18834，再运行第二条命令以复用该进程。纯规则结果保存在 reports/rules.json，双模式结果见 [逐题对照](reports/comparison.json)。
 
-验收覆盖 11 项自动化测试。12 道自建回归题逐项比较月份、指标、分组、方向、数量与四个筛选值，所有字段均相同才计为命中。纯规则命中 8 道，Qwen3 4B 加规则校验命中 12 道。例如“顾客一笔交易平均花多少钱”需要映射到客单价。题集参与了调试，只能反映这个版本在该题集上的表现。
+验收覆盖 15 项 Python 测试。12 道开发题逐项比较月份、指标、分组、方向、数量与四个筛选值，所有字段均相同才计为命中。纯规则命中 8 道，Qwen3 4B 加规则校验命中 12 道。例如“顾客一笔交易平均花多少钱”需要映射到客单价。题集参与了调试，只能反映这个版本在该题集上的表现。
+
+### 首测与复测
+
+| 题集 | 规则 | Qwen3 4B 辅助 | 用途 |
+| --- | ---: | ---: | --- |
+| 开发集 | 8/12 | 12/12 | 检查口语表达，开发时已看题 |
+| 问题回归集 | 12/12 | 12/12 | 旧版两种模式均为 8/12，修复未知实体和两类上下文冲突 |
+| 留出集首次测试 | 19/20 | 19/20 | 14 题应执行，13 题完全匹配。6 题应拒绝，均正确拒绝 |
+| 原留出集修复后复测 | 20/20 | 20/20 | 已查看失败样例，属于回归结果 |
+
+[题集冻结版本](https://github.com/LPX443/ledgerlens-chatbi/tree/26f6ebd/benchmarks) · [首次记录](static/eval.json) · [复测记录](static/recheck.json) · [评分脚本](tools/benchmark.py)
+
+“八月份各地区的净销售额”首次被误拒绝。词组匹配时先消耗了“各地”，剩余的“区”触发未知条件检查。修复后同时支持“各地”和“各地区”。所有题目均为自建小样本，评测规则比较完整查询计划或预期拒答，不评价开放域问答。辅助模式会在模型调用前拦截超范围问题，故通过题数不能当成模型独立作答的正确数。
+
+在本机模型服务运行时，另开 PowerShell 执行下列命令。不设置端口时可单独测试规则。
+
+```powershell
+$env:BI_MODEL_PORT="18834"
+.\.venv\Scripts\python.exe -m tools.benchmark --out reports/benchmark.json
+```
+
+### 公开零售数据实验
+
+[UCI Online Retail](https://archive.ics.uci.edu/dataset/352/online%2Bretail) 由 Daqing Chen 于 2015 年发布，[DOI](https://doi.org/10.24432/C5BW33)，采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。本仓库按同许可提供清洗、汇总后的 [314 行 CSV](static/retail.csv) 和[对账记录](static/retail.json)。仅保留开票月、国家或地区、三类金额和行数，未发布客户标识或原始明细。
+
+下载 UCI 压缩包后运行 `python -m tools.retail_experiment "online+retail.zip"`。脚本读取 541,909 行交易明细，剔除非正单价等无效记录 2,517 行。530,104 行为正向交易，9,288 行为冲减。负数量或编号以 C 开头的单据按开票月冲减。单价乘以数量绝对值后逐行四舍五入到便士。Python 直接累计与 SQLite 分组后再汇总的 13 个月净额逐一相等。
+
+选择两个完整月份比较。2011 年 10 月净额 £1,070,704.67，11 月 £1,461,756.25，净增 £391,051.58。英国增加 £405,367.59，其余市场合计减少 £14,316.01。以上是按市场对金额变化做的分解，不能判定促销或用户行为的因果影响。12 月数据不完整。
+
+![公开数据分组与筛选](reports/retail.png)
 
 ## 构建 GitHub Pages 演示
 
@@ -80,6 +147,13 @@ python -m http.server 8080 --bind 127.0.0.1 --directory site
 
 访问 http://127.0.0.1:8080/ 预览。浏览器端的查询与导出逻辑见 [pages/demo.js](pages/demo.js) 和 [pages/export.js](pages/export.js)。构建产物的 static/vendor 目录附带第三方许可。
 
+保持上面的站点运行，另开终端执行浏览器回归检查。默认使用 Chrome，安装 Edge 的 Windows 环境可设置 BROWSER_CHANNEL 为 msedge。
+
+```powershell
+npm install --no-save --ignore-scripts playwright@1.62.1 exceljs@4.4.0 sql.js@1.13.0
+node tools/check_pages.cjs http://127.0.0.1:8080/
+```
+
 ## 可选 MySQL 运行方式
 
 在装有 Docker Compose 的环境下，从项目根目录运行下列命令。初始化脚本首次创建 .env 并为装载和只读查询生成不同的本地口令。请保留与数据卷配套的 .env。
@@ -89,4 +163,4 @@ py -3.13 -m tools.compose_env
 docker compose up --build
 ```
 
-访问 http://127.0.0.1:8721/ 。MySQL 初始化后，seed 服务写入模拟订单，web 服务以 analyst 用户开启只读事务。此配置默认使用规则解析。用 docker compose down 停止。已在 Windows 上验证 SQLite 和本地 Qwen3 路径，Compose 配置仅完成静态检查。
+访问 http://127.0.0.1:8721/ 。MySQL 初始化后，seed 服务写入模拟订单，web 服务以 analyst 用户开启只读事务。此配置默认使用规则解析。用 docker compose down 停止。已在 Windows 上验证 SQLite 和本地 Qwen3 路径，MySQL 8.4 已在 GitHub Actions 的 Ubuntu 环境用 Docker Compose 启动并验证。[集成检查](tools/check_mysql.py)核对 analyst 授权、23,366 笔订单、净额变化、追问及四表导出。[工作流](https://github.com/LPX443/ledgerlens-chatbi/actions/workflows/verify.yml)还会重复执行种子服务，检查初始化幂等性。

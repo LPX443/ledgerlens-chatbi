@@ -17,6 +17,13 @@ class Regression(unittest.TestCase):
                 else:
                     self.assertEqual(parse(q, previous, False)[0], Plan(**expected))
 
+    def test_area_words(self):
+        for text in ("各地区", "各地", "各城市", "按地区"):
+            self.assertEqual(
+                parse(f"八月份{text}的净销售额", None, False)[0],
+                Plan(month=8, group="city"),
+            )
+
     def test_examples(self):
         for q in EXAMPLES:
             parse(q, None, False)

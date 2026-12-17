@@ -22,7 +22,7 @@ class Question(BaseModel):
 
 def create_app():
     prepare()
-    app = FastAPI(title="LedgerLens", version="1.0.0", docs_url=None, redoc_url=None)
+    app = FastAPI(title="LedgerLens", version="2.0.0", docs_url=None, redoc_url=None)
     app.add_middleware(
         TrustedHostMiddleware,
         allowed_hosts=["127.0.0.1", "localhost", "testserver", "[::1]"],

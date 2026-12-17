@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>表格分析 · LedgerLens</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="lab.css" />
+    <script defer src="vendor/exceljs.min.js"></script>
+    <script defer src="vendor/echarts.min.js"></script>
+    <script defer src="import.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav class="wrap">
+        <a class="brand" href="../"
+          ><span class="mark"><i></i><i></i><i></i></span>LedgerLens</a
+        >
+        <div class="flex"></div>
+        <a href="https://github.com/LPX443/ledgerlens-chatbi" target="_blank" rel="noopener"
+          >GitHub 源码 ↗</a
+        >
+      </nav>
+    </header>
+    <main class="wrap lab">
+      <div class="subnav">
+        <a href="../">模拟订单</a><strong>表格分析</strong><a href="evaluation.html">评测报告</a>
+      </div>
+      <section class="titlebar">
+        <div>
+          <h1>表格分析</h1>
+          <p>读入一张表，选择分组和指标。文件在当前浏览器内处理，刷新后清空。</p>
+        </div>
+        <div class="actions">
+          <button id="sample" disabled>试用公开零售数据</button
+          ><button class="primary" id="choose" disabled>选择 Excel / CSV</button>
+        </div>
+      </section>
+      <input type="file" accept=".xlsx,.csv" id="file" hidden />
+      <div id="message" role="alert" hidden></div>
+      <section id="empty" class="surface">
+        <h2>准备数据</h2>
+        <p>
+          第一行填写不重复的列名，金额和数量使用纯数字。支持 UTF-8、GB18030 的逗号分隔 CSV 和无公式的
+          XLSX 工作表。
+        </p>
+        <p>单文件不超过 5 MB，所选表最多 20,000 行、60 列、30 万个单元格。下面是表头和行格式示例。</p>
+        <table>
+          <thead>
+            <tr>
+              <th>月份</th>
+              <th>地区</th>
+              <th>商品</th>
+              <th>销售额</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>2026-11</td>
+              <td>厦门</td>
+              <td>保温杯</td>
+              <td>1,190.00</td>
+            </tr>
+            <tr>
+              <td>2026-11</td>
+              <td>泉州</td>
+              <td>折叠椅</td>
+              <td>596.00</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+      <section id="work" class="surface" hidden>
+        <div class="rowline">
+          <h2 id="fileInfo"></h2>
+          <select id="sheet" aria-label="工作表" hidden></select
+          ><button id="clear">清除表格</button>
+        </div>
+        <p id="schema"></p>
+        <div class="fields">
+          <label>分组列<select id="dim"></select></label
+          ><label
+            >统计方式<select id="agg">
+              <option value="sum">求和</option>
+              <option value="avg">平均值</option>
+              <option value="count">行数</option>
+            </select></label
+          >
+          <label>数值列<select id="value"></select></label>
+          <label>筛选列<select id="filter"></select></label
+          ><label>筛选值<select id="choice"></select></label>
+          <label
+            >显示组数<select id="limit">
+              <option value="0">全部</option>
+              <option value="5">前 5</option>
+              <option value="10">前 10</option>
+              <option value="20">前 20</option>
+            </select></label
+          >
+        </div>
+        <form id="ask">
+          <input id="prompt" maxlength="120" aria-label="按当前表头问数" /><button class="primary">
+            按问题分析
+          </button>
+        </form>
+        <p id="hint"></p>
+      </section>
+      <section id="results" class="surface" hidden>
+        <div class="rowline">
+          <h2 id="caption"></h2>
+          <button id="download">下载分组 Excel</button>
+        </div>
+        <p id="stats"></p>
+        <div class="split">
+          <div id="graph"></div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th id="label"></th>
+                  <th>行数</th>
+                  <th id="measure"></th>
+                </tr>
+              </thead>
+              <tbody id="values"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <section id="secondary" class="surface" hidden>
+        <h2 id="secondTitle"></h2>
+        <p id="secondInfo"></p>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th id="compareLabel"></th>
+                <th>行数</th>
+                <th id="compareMetric"></th>
+              </tr>
+            </thead>
+            <tbody id="compareRows"></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="surface credit">
+        <h2>真实数据实验 · 英国在线零售</h2>
+        <p>
+          2011 年 11 月净销售额为 £1,461,756.25，较 10 月增加 £391,051.58。其中英国增加
+          £405,367.59，其他市场合计减少 £14,316.01。可载入样例，切换月份核对。
+        </p>
+        <p>
+          原始 541,909 行明细中，剔除非正单价等无效项 2,517 行。正向 530,104 行，冲减 9,288
+          行。逐行四舍五入到便士，按开票月记账，负数量或 C 开头的单据计为冲减。2011 年 12
+          月数据不完整。Python 与 SQLite 对账通过 13 个月。
+        </p>
+        <p>
+          改编自 Daqing Chen (2015) 的
+          <a href="https://doi.org/10.24432/C5BW33">UCI Online Retail</a>，按
+          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 提供。样例仅含 314
+          行按月份和市场汇总的数据。<a href="retail.csv" download>下载 CSV</a>　<a href="retail.json"
+            >对账明细</a
+          >
+        </p>
+      </section>
+    </main>
+  </body>
+</html>
