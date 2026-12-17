@@ -116,6 +116,7 @@
             "month": 11,
             "city": "厦门",
             "metric": "profit",
+            "category": "",
             "group": "category",
             "limit": 1,
             "sort": "value"
@@ -237,6 +238,7 @@
           "explicit": {
             "category": "数码",
             "metric": "sales",
+            "city": "",
             "group": "city",
             "limit": 0,
             "sort": "value"
@@ -578,6 +580,7 @@
             "month": 11,
             "city": "厦门",
             "metric": "profit",
+            "category": "",
             "group": "category",
             "limit": 1,
             "sort": "value"
@@ -715,6 +718,7 @@
           "explicit": {
             "category": "数码",
             "metric": "sales",
+            "city": "",
             "group": "city",
             "limit": 0,
             "sort": "value"
@@ -859,7 +863,8 @@
           "explicit": {
             "metric": "sales",
             "limit": 0,
-            "sort": "value"
+            "sort": "value",
+            "channel": ""
           },
           "inherited": [],
           "warning": ""
@@ -943,7 +948,8 @@
             "month": 10,
             "metric": "sales",
             "limit": 0,
-            "sort": "value"
+            "sort": "value",
+            "city": ""
           },
           "inherited": [],
           "warning": "已根据问题及上下文校正模型提案中的排名数量。"

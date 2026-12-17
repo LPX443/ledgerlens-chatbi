@@ -45,6 +45,7 @@ def build(output, modules):
         "select": analytics.SELECTS,
         "join": analytics.JOIN,
         "rules": {
+            "guards": plan.GUARDS,
             "metric": plan.METRIC_RULES,
             "group": plan.GROUP_RULES,
             "fall": plan.FALL,

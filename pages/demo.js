@@ -35,8 +35,18 @@ window.ledgerDemo = (() => {
     const plan = {...(ctx || config.base)};
     const fields = {};
     let s = question.replace(/\s+/g, "").replaceAll("上个月", "上月");
+    if (!s || question.length>200) throw new Error(rules.unclear);
+    for(const [key, pattern] of Object.entries(rules.guards.clear)){
+      const rx = new RegExp(pattern, "g");
+      for(const hit of s.match(rx) || []){
+        if(!ctx?.[key] || config.lists[key].some(v=>hit.includes(v) && ctx[key]!==v))
+          throw new Error("取消的条件与上轮不符，请检查筛选。");
+        fields[key]="";
+      }
+      s=s.replace(rx,"");
+    }
     if (has(rules.block, question)) throw new Error("请输入要查询的经营指标。");
-    if (has(rules.out, s) || /全国|上上月|排除|不含|不要|(?:\d+|几)个月|[年月]\d+[号日]|20\d\d[./-]/.test(s)
+    if (has(rules.out, s) || /全国|上上月|排除|不含|不要|去掉|不看|除了|(?:\d+|几)个月|[年月]\d+[号日]|20\d\d[./-]/.test(s)
         || Array.from(s.matchAll(/(\d{4})年/g)).some(m => m[1] !== "2026")) {
       throw new Error(rules.help);
     }
@@ -49,6 +59,7 @@ window.ledgerDemo = (() => {
       fields.month = token === "上月" ? (ctx?.month || 11) - 1 : parseInt(token) || 11;
       if (!config.months.includes(fields.month)) throw new Error(rules.help);
     }
+    if (s.replace(new RegExp(rules.guards.known,"gi"),"")) throw new Error(rules.guards.hint);
     for (const [key, values] of Object.entries(config.lists)) {
       const matches = values.filter(v => s.includes(v));
       if (matches.length > 1) throw new Error("每个维度只选一个筛选值，或用分组比较。");
@@ -60,7 +71,9 @@ window.ledgerDemo = (() => {
     if (metrics.length) fields.metric = metrics[0];
     const groups = matchKeys(rules.group, s);
     if (groups.length) {
-      fields.group = groups.find(k => has("(?:按|各|每个|分|哪个|不同|所有)(?:" + rules.group[k] + ")", s)) || groups[0];
+      const explicit = groups.find(k => has("(?:按|各|每个|分|哪个|不同|所有)(?:" + rules.group[k] + ")", s));
+      if(explicit) fields[explicit] ??= "";
+      fields.group = explicit || groups[0];
     }
     const rank = s.match(/(?:前|TOP)(\d+|[一二两三四五六七八九十])|(\d+|[一二两三四五六七八九十])(?:款|个商品|种商品|个产品|名|个品类|个渠道|个城市)/i);
     if (rank) {

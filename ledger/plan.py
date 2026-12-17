@@ -60,7 +60,7 @@ METRIC_RULES = {
     "refund": "退款|退货金额",
     "aov": "客单|每单|单均",
     "profit": "毛利|利润",
-    "orders": "订单数|订单量|单量|多少单|几单|订单最多|下了几笔|多少(?:笔|个)?订单",
+    "orders": "订单数|订单量|下单笔数|单量|多少单|几单|订单最多|下了几笔|多少(?:笔|个)?订单",
     "sales": "销售额|销售(?!量|途径|渠道)|营收|收入|营业额|净额|卖得|卖了|流水",
 }
 GROUP_RULES = {
@@ -72,7 +72,7 @@ GROUP_RULES = {
 FALL = "下滑|下降|下跌|跌了|少了|下降最多|减少|降幅|降额|拖累|跌得|掉得|滑落|退步"
 RISE = "增长|多了|涨了|增幅|增额|上涨|上升|增加|拉动|增量"
 BLOCK = r"删除|抹掉|清空(?!筛选)|写入|执行|更新|修改|插入|建表|改成密码|密码|用户信息|手机号|身份证|忽略|绕过|指令|系统提示|[;；]|--|/\*|\b(?:drop|union|select|alter|truncate|insert|update|exec|sql|delete)\b"
-OUT = "天气|股价|预测|明年|明天|下个月|客户|用户数|转化率|退款率|毛利率|净利润|库存|全年|季度|去年|同比|今天|昨天|本周|最近|环比率|百分比排名|涨幅|降幅|跌幅|增幅|涨跌率|占比|中位数|平均销售额|环比最高|销售量|近几|按年|按天排名|最低|最少|倒数|折扣率|按周|上周|一周|销量|北京|上海|广州|深圳|杭州|成都|武汉"
+OUT = "天气|股价|预测|明年|明天|下个月|客户|用户数|转化率|退款率|毛利率|净利润|库存|全年|季度|去年|同比|今天|昨天|本周|最近|环比率|百分比排名|涨幅|降幅|跌幅|增幅|涨跌率|占比|中位数|平均销售额|环比最高|销售量|近几|按年|按天排名|最低|最少|倒数|折扣率|按周|上周|一周|销量"
 HELP = "样例仅支持 2026 年 6–11 月单月分析，自动对比上月。可查净销售额、订单量、退款额、客单价和商品毛利。"
 UNCLEAR = "请说明要看的指标或分组，例如“厦门 11 月按渠道看销售额”。"
 NUMBER = {
@@ -88,6 +88,195 @@ NUMBER = {
     "九": 9,
     "十": 10,
 }
+
+
+# Public demo and server consume the same closed vocabulary. Unmatched
+# fragments are ambiguous, never permission to broaden the query.
+CONNECTORS = [
+    "帮忙",
+    "帮我",
+    "请问",
+    "请",
+    "给我",
+    "列出",
+    "列一下",
+    "看看",
+    "看一下",
+    "看",
+    "查一下",
+    "查询",
+    "统计",
+    "展示",
+    "显示",
+    "分析",
+    "对比",
+    "比较",
+    "比上月",
+    "比上个月",
+    "环比",
+    "全店",
+    "各个",
+    "各",
+    "每个",
+    "逐个",
+    "所有",
+    "不同",
+    "每",
+    "全部",
+    "不限",
+    "不限制",
+    "按",
+    "分组",
+    "分别",
+    "分开",
+    "拆分",
+    "拆开",
+    "分",
+    "维度",
+    "从高到低",
+    "从大到小",
+    "保留",
+    "只要",
+    "只",
+    "清空筛选",
+    "取消筛选",
+    "不筛选",
+    "重置",
+    "重新分析",
+    "新问题",
+    "切换到",
+    "换为",
+    "换成",
+    "改成",
+    "改为",
+    "改看",
+    "改",
+    "切换",
+    "为什么",
+    "原因",
+    "找出",
+    "多少",
+    "哪些",
+    "哪个",
+    "哪款",
+    "哪家",
+    "谁",
+    "最高",
+    "最大",
+    "最多",
+    "排名",
+    "排行",
+    "名次",
+    "排在",
+    "排序",
+    "第",
+    "名",
+    "前",
+    "top",
+    "一笔",
+    "交易",
+    "顾客",
+    "花",
+    "钱",
+    "赚",
+    "平均",
+    "地点",
+    "所在",
+    "售卖",
+    "销售途径",
+    "途径",
+    "净",
+    "订单",
+    "金额",
+    "价",
+    "数",
+    "笔",
+    "额",
+    "总计",
+    "合计",
+    "总",
+    "累计",
+    "件",
+    "类",
+    "种",
+    "月份",
+    "月",
+    "份",
+    "本月",
+    "上月",
+    "这个月",
+    "这月",
+    "那",
+    "呢",
+    "啊",
+    "吗",
+    "吧",
+    "的",
+    "是",
+    "有",
+    "在",
+    "了",
+    "和",
+    "及",
+    "得",
+    "为",
+    "把",
+    "按照",
+    "还",
+    "再",
+    "来",
+    "一下",
+    "情况",
+    "多少单",
+    "少",
+    "多",
+    "差",
+    "高",
+    "低",
+    "个",
+    "各地",
+    "哪",
+    "市分开",
+]
+
+
+def guard_rules():
+    clear = {}
+    for key, values in LISTS.items():
+        names = "|".join([GROUPS[key], *values])
+        target = "(?:" + names + ")(?:的)?(?:筛选条件|筛选|限制|条件)?"
+        clear[key] = (
+            f"(?:把|将)?(?:取消|去掉|移除|清除){target}|(?:把|将)?{target}(?:取消|去掉|移除|清除)"
+        )
+    terms = [
+        *CONNECTORS,
+        *PRODUCTS,
+        *CATEGORIES,
+        *CITIES,
+        *CHANNELS,
+        *(c + "市" for c in CITIES),
+        "今年",
+        "2026年",
+        "市分开",
+    ]
+    pattern = "|".join(
+        [
+            *METRIC_RULES.values(),
+            *GROUP_RULES.values(),
+            FALL,
+            RISE,
+            *sorted(set(terms), key=lambda t: (-len(t), t)),
+            r"[0-9一二两三四五六七八九十，。！？、：,.:?!（）()“”]+",
+        ]
+    )
+    return {
+        "clear": clear,
+        "known": pattern,
+        "hint": "含未识别的筛选值或表达，请核对后重试。城市可选福州、厦门、泉州，商品请从「筛选」中选择。",
+    }
+
+
+GUARDS = guard_rules()
 
 
 def metadata():
@@ -179,17 +368,26 @@ def explicit(q, prev):
         s,
     ):
         raise ValueError(HELP)
-    if re.search(r"(?:[不排剔]除|不要|不看|除了|去掉|不含|排除)", s):
-        raise ValueError("请直接指定要保留的筛选值，或使用「清空筛选」。")
+    set_fields = {}
     if not s or len(q) > 200:
         raise ValueError(UNCLEAR)
+    for key, pattern in GUARDS["clear"].items():
+        if re.search(pattern, s):
+            if not prev or not getattr(prev, key):
+                raise ValueError("上轮没有这个筛选条件，请核对后再取消。")
+            for hit in re.findall(pattern, s):
+                if any(v in hit and v != getattr(prev, key) for v in LISTS[key]):
+                    raise ValueError("取消的条件与上轮不符，请检查筛选。")
+            set_fields[key] = ""
+            s = re.sub(pattern, "", s)
+    if re.search(r"(?:[不排剔]除|不要|不看|除了|去掉|不含|排除)", s):
+        raise ValueError("请直接指定要保留的筛选值，或使用「清空筛选」。")
     if re.search(BLOCK, q, re.IGNORECASE):
         raise ValueError("只支持只读经营分析，请用自然语言描述指标。")
     if re.search(r"^(?:你好|谢谢|再见|测试|在吗|你是谁|讲个笑话)[。！!？?]*$", s):
         raise ValueError(UNCLEAR)
     if re.search(OUT, s) or any(y != "2026" for y in re.findall(r"(\d{4})年", s)):
         raise ValueError(HELP)
-    set_fields = {}
     if re.search(
         r"[一二三四五六七八九十\d]+(?:月)?(?:到|至|~|－|-)[一二三四五六七八九十\d]+月",
         s,
@@ -213,6 +411,8 @@ def explicit(q, prev):
         set_fields["month"] = 11
     if set_fields.get("month", 11) not in MONTHS:
         raise ValueError(HELP)
+    if re.sub(GUARDS["known"], "", s, flags=re.IGNORECASE):
+        raise ValueError(GUARDS["hint"])
     for field, items in LISTS.items():
         matches = [v for v in items if v in s]
         if len(matches) > 1:
@@ -248,6 +448,7 @@ def explicit(q, prev):
             )
             if explicit_group:
                 matches = [explicit_group]
+                set_fields.setdefault(explicit_group, "")
         if matches:
             set_fields[var] = matches[0]
     m = re.search(
@@ -322,6 +523,8 @@ def parse(q, previous=None, use_model=True):
         "metric" in fixed or "metric" in extras or "group" in fixed or "sort" in fixed
     ):
         raise ValueError(UNCLEAR)
+    if "group" in extras and re.search("按|拆|分开", q):
+        fixed.setdefault(extras["group"], "")
     plan = Plan.model_validate({**base, **extras, **fixed})
     if (
         plan.product
